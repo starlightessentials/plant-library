@@ -175,19 +175,19 @@
     .filters-btn{width:100%;justify-content:center}
   }
   @media (max-width:560px){ .fg-bar{font-size:15.5px;padding:10px 8px;gap:6px} .fg-bar .chev{width:18px;height:18px} .fg-row{gap:8px} }
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .fg-bar .chev{transition:none} .gcat-head .chev{transition:none} .hucat-head .chev{transition:none} .bcat-head .chev{transition:none} }
+  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .fg-bar .chev{transition:none} .gcat-head .chev{transition:none} .hucat-head .chev{transition:none} .bcat-head .chev{transition:none} .fam-chev{transition:none} }
 
-  /* View switch — Display: three large buttons, one per way of looking
-     (All Plants, Plant Families, Family Tree). The picked one is navy,
+  /* View switch — Display: two large buttons, one per way of looking
+     (All Plants, Plant Families). The picked one is navy,
      so it reads as "choose how the page is shown", not as a filter. */
-  .view-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+  .view-switch{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:22px}
   .view-btn{border:2px solid #d8d0bd;background:#f5efe4;color:#111;border-radius:10px;padding:12px 10px 11px;text-align:center;min-height:64px}
   .view-btn .vb-name{display:block;font-family:"Playfair Display",Georgia,serif;font-size:19px;font-weight:600;line-height:1.2}
   .view-btn .vb-sub{display:block;font-size:12.5px;color:#55534c;margin-top:3px;line-height:1.35}
   .view-btn[aria-pressed="true"]{background:#44506A;border-color:#44506A;color:#fff}
   .view-btn[aria-pressed="true"] .vb-sub{color:#dbe2ef}
   .view-btn:focus-visible{outline:3px solid #44506A;outline-offset:2px}
-  @media (max-width:560px){ .view-switch{grid-template-columns:1fr} .view-btn{min-height:56px} .use-first .chips{grid-template-columns:1fr 1fr} }
+  @media (max-width:560px){ .view-switch{grid-template-columns:repeat(2,1fr)} .view-btn{min-height:56px;padding:10px 6px} .view-btn .vb-name{font-size:16px} .view-btn .vb-sub{font-size:11.5px} .use-first .chips{grid-template-columns:1fr 1fr} }
   /* Class badges */
   .class-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.03em;border-radius:999px;padding:4px 10px;line-height:1.4;border:1px solid #44506A;background:#44506A;color:#fff;white-space:nowrap}
   /* Split tag pills: each use and preparation gets its own pill,
@@ -198,32 +198,35 @@
   .card-tags{display:flex;flex-direction:column;flex-wrap:nowrap;gap:6px;align-items:flex-start;justify-content:flex-start}
   .entry-class{margin:10px 0 0}
   .entry-class .class-badge{font-size:13px;padding:5px 12px}
-  /* Botanical Families view */
-  .tree-view{padding:20px 0 8px}
-  .tree-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 20px}
-  .tree-hint{margin:0;font-size:15px;line-height:1.5;max-width:62ch}
-  .family{margin-bottom:30px}
-  .family-root{background:#766f80;color:#fff;border-radius:12px;padding:16px 20px;display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
-  .family-root h3{color:#fff;font-size:22px}
-  .family-latin{font-style:italic;margin:0;color:#fff;font-size:15px}
-  .branches{border-left:3px solid #cfc6ae;margin:0 0 0 22px;padding:14px 0 2px 26px;display:grid;gap:12px}
-  .branch{position:relative}
-  .branch::before{content:"";position:absolute;left:-29px;top:28px;width:26px;border-top:3px solid #cfc6ae}
-  .family.lit .branches{border-left-color:#44506A}
-  .branch.lit::before{border-top-color:#44506A}
-  .branch-card{background:#F2EBDC;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:2px solid transparent;cursor:pointer}
+  /* Plant Families view — one alphabetical list of families. Each
+     family is a comfortable row: tap it to open its plants, tap a
+     plant to open its entry. The open family is navy, so it reads
+     as the one being looked at. */
+  .families-view{padding:20px 0 8px}
+  .families-toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:2px 0 16px}
+  .families-hint{margin:0;font-size:15px;line-height:1.5;max-width:62ch}
+  #familiesGroups{display:grid;gap:10px}
+  .family{background:#F2EBDC;border:2px solid #d8d0bd;border-radius:12px;overflow:hidden}
+  .family-head{display:flex;align-items:center;gap:6px 14px;flex-wrap:wrap;padding:14px 18px;min-height:56px;cursor:pointer}
+  .family-head h3{font-size:20px}
+  .family-latin{font-style:italic;margin:0;color:#55534c;font-size:15px}
+  .fam-meta{display:inline-flex;gap:10px;align-items:center;margin-left:auto}
+  .fam-count{font-size:13px;background:#44506A;color:#fff;border:1px solid #44506A;border-radius:999px;padding:3px 11px;white-space:nowrap}
+  .fam-chev{font-size:15px;line-height:1;transition:transform .18s ease}
+  .family-head:focus-visible{outline:3px solid #44506A;outline-offset:-3px}
+  .family.open .family-head{background:#44506A;color:#fff}
+  .family.open .family-head h3{color:#fff}
+  .family.open .family-latin{color:#dbe2ef}
+  .family.open .fam-count{background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.45)}
+  .family.open .fam-chev{transform:rotate(180deg)}
+  .family:not(.open) .family-plants{display:none}
+  .family-plants{padding:12px;display:grid;gap:10px;background:#f5efe4}
+  .branch-card{background:#F2EBDC;border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;border:2px solid #d8d0bd;cursor:pointer}
   .branch:hover .branch-card{background:#eee3cb}
   .branch:focus-visible{outline:none}
   .branch:focus-visible .branch-card{outline:3px solid #44506A;outline-offset:2px}
-  .branch.lit .branch-card{border-color:#44506A;background:#eee3cb}
-  .tree-view.has-lit .branch{opacity:.45}
-  .tree-view.has-lit .branch.lit{opacity:1}
   .branch-name{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:20px;line-height:1.25}
   .branch-latin{font-style:italic;font-size:15px}
-  .family.lit .family-root{background:#44506A}
-  .branch.lit .var-chip{border-color:#44506A;background:#eee3cb}
-  .tree-view.has-lit .family-root{opacity:.55}
-  .tree-view.has-lit .family.lit .family-root{opacity:1}
   .branch-vars{padding:10px 4px 0 6px}
   .vars-label{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin:0 0 8px}
   .varieties-line{display:flex;flex-wrap:wrap;gap:6px}
@@ -235,44 +238,12 @@
   .ladder-bar i{display:block;height:100%;background:#b34724}
   .ladder-shu{text-align:right;font-weight:600;white-space:nowrap}
   @media (max-width:560px){
-    .branches{margin-left:10px;padding-left:18px}
-    .branch::before{left:-21px;width:18px}
+    .family-head{padding:12px 14px}
+    .family-head h3{font-size:18px}
+    .fam-meta{margin-left:0}
+    .family-plants{padding:10px}
     .ladder-row{grid-template-columns:68px 1fr 100px;font-size:12px}
   }
-  /* Plant Families view — the same cards, grouped under family headings */
-  .families-view{padding:20px 0 8px}
-  .family-block{margin-bottom:30px}
-  .family-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid #766f80;padding-bottom:7px}
-  .family-head h3{font-size:21px}
-  .family-head .fam-latin{font-style:italic;color:#55534c;font-size:15px}
-  .family-head .fam-note{font-size:13.5px;color:#55534c;margin-left:auto}
-  .family-block .grid{margin-top:14px}
-  .family-block[hidden]{display:none}
-  /* Family Tree — SVG lines from the library root to each family and
-     from each family to its plants. On small screens the tree stacks,
-     the lines stay off, and the plain left-hand connectors show. */
-  .tree-scroll{margin-top:6px}
-  .tree{position:relative}
-  .tree-layout{position:relative;display:grid;grid-template-columns:1fr;row-gap:22px}
-  .tree-layout>*{min-width:0}
-  .tree-root{background:#766f80;color:#fff;border-radius:12px;padding:18px 20px;text-align:center}
-  .tree-root .tr-name{font-family:"Playfair Display",Georgia,serif;font-size:22px;font-weight:600;line-height:1.25}
-  .tree-root .tr-sub{font-size:13.5px;opacity:.92;margin-top:4px}
-  .family-root{cursor:pointer}
-  .family-root:focus-visible{outline:3px solid #44506A;outline-offset:2px}
-  .fam-meta{display:inline-flex;gap:10px;align-items:center;margin-left:auto}
-  .fam-count{font-size:13px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:3px 11px;white-space:nowrap}
-  .fam-chev{font-size:15px;line-height:1;transition:transform .18s ease}
-  .family.open .fam-chev{transform:rotate(180deg)}
-  .family:not(.open) .branches{display:none}
-  .family.open .family-root{background:#44506A}
-  .tree .branches{border-left:3px solid #cfc6ae}
-  .tree .branch::before{display:block}
-  @media (max-width:700px){
-    .tree-root{padding:16px 14px}
-    .fam-meta{margin-left:0}
-  }
-
 
   /* Part badges & entry part sub-headings */
   .part-head{font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:18px;margin:18px 0 10px;line-height:1.25}
@@ -559,8 +530,7 @@
       <p class="group-label" id="displayLabel">How do you want to look?</p>
       <div class="view-switch" role="group" aria-labelledby="displayLabel">
         <button class="view-btn" type="button" data-view="all" aria-pressed="true"><span class="vb-name">All Plants</span><span class="vb-sub">Every plant, A–Z</span></button>
-        <button class="view-btn" type="button" data-view="families" aria-pressed="false"><span class="vb-name">Plant Families</span><span class="vb-sub">Grouped under their family</span></button>
-        <button class="view-btn" type="button" data-view="tree" aria-pressed="false"><span class="vb-name">Family Tree</span><span class="vb-sub">How the families connect</span></button>
+        <button class="view-btn" type="button" data-view="families" aria-pressed="false"><span class="vb-name">Plant Families</span><span class="vb-sub">Every family, A–Z</span></button>
       </div>
       <div class="search-row">
         <label class="search-box">
@@ -2234,19 +2204,11 @@
     </section>
 
     <section class="families-view" id="familiesView" hidden aria-label="Plant Families">
-      <div id="familiesGroups"></div>
-      <div class="empty" id="familiesEmpty"><p style="margin:0">No entries match. Clear the search or filters to see the full library.</p></div>
-    </section>
-
-    <section class="tree-view" id="treeView" hidden aria-label="Family Tree">
-      <div class="tree-toolbar"><p class="tree-hint">Every plant belongs to a family. Tap a family to open it, then tap a plant to open its entry.</p><button class="clear-btn" id="treeReset" type="button">Close all families</button></div>
-      <div class="tree-scroll"><div class="tree" id="treeBox">
-      <div class="tree-layout">
-      <div class="tree-root" id="treeRoot"><div class="tr-name">The Botanical Library</div><div class="tr-sub">Every plant belongs to a family</div></div>
-      <div id="treeGroups">
+      <div class="families-toolbar"><p class="families-hint">Every plant belongs to a family. Tap a family to open it, then tap a plant to open its entry.</p><button class="clear-btn" id="familiesReset" type="button">Close all families</button></div>
+      <div id="familiesGroups">
         <section class="family">
-          <div class="family-root"><h3>Achote family</h3><p class="family-latin">Bixaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Achote family</h3><p class="family-latin">Bixaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="achote" data-name="Achote" data-latin="bixa orellana" data-benefits="" data-seasons="spring autumn" data-plant="" data-sun="full-sun part-shade" data-space="ground planter" data-water="regular" data-soil="rich moist well-drained" data-climate="frost-tender" data-classes="culinary" data-search="achote bixa orellana annatto achiote lipstick tree urucum bixin aceite de achiote sazon food colour dye seeds leaf puerto rico caribbean latin america spring autumn craft culinary spice" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Achote</span>
@@ -2256,8 +2218,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Amaranth family</h3><p class="family-latin">Amaranthaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Amaranth family</h3><p class="family-latin">Amaranthaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="amaranth" data-name="Amaranth" data-latin="amaranthus spp." data-benefits="digestive-health" data-nutrients="vitamin-k manganese magnesium phosphorus iron vitamin-c vitamin-b6 zinc fibre folate vitamin-a riboflavin copper potassium selenium" data-seasons="summer autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="amaranth amaranthus cruentus hypochondriacus caudatus tricolor love-lies-bleeding plainsman golden giant burgundy hopi red dye tampala alegria kiwicha rajgira ramdana chaulai callaloo vlita mchicha xian cai huauhtli tzoalli pseudocereal gluten free summer autumn cooked" data-usedas="cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Amaranth</span>
@@ -2298,8 +2260,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Amaryllis family</h3><p class="family-latin">Amaryllidaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Amaryllis family</h3><p class="family-latin">Amaryllidaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="amaryllis" data-name="Amaryllis" data-latin="hippeastrum hybrids" data-benefits="" data-nutrients="" data-seasons="" data-plant="fall" data-sun="full-sun part-shade" data-space="ground planter indoors" data-water="regular" data-soil="rich well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="amaryllis hippeastrum red lion apple blossom minerva picotee christmas gift belladonna lily bulb winter flower autumn ornamental" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Amaryllis</span>
@@ -2334,8 +2296,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Arum family</h3><p class="family-latin">Araceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Arum family</h3><p class="family-latin">Araceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="alocasia" data-name="Alocasia" data-latin="alocasia spp." data-benefits="" data-nutrients="" data-seasons="" data-plant="spring" data-sun="part-shade shade" data-space="ground planter" data-water="regular" data-soil="rich well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="alocasia elephant ear giant taro macrorrhizos amazonica polly african mask frydek black velvet zebrina stingray houseplant spring ornamental" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Alocasia</span>
@@ -2429,8 +2391,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Asparagus family</h3><p class="family-latin">Asparagaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Asparagus family</h3><p class="family-latin">Asparagaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="agave" data-name="Agave" data-latin="agave spp." data-benefits="" data-nutrients="" data-seasons="" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="agave americana tequilana century plant blue agave maguey pulque mezcal tequila sisal jalisco pina jimadores spring culinary" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Agave</span>
@@ -2458,8 +2420,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Asphodel family</h3><p class="family-latin">Asphodelaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Asphodel family</h3><p class="family-latin">Asphodelaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="aloe-vera" data-name="Aloe Vera" data-latin="aloe vera" data-benefits="skin-health" data-seasons="" data-plant="" data-sun="full-sun" data-space="planter indoors" data-water="low" data-soil="sandy" data-climate="frost-tender" data-classes="medicinal culinary" data-search="aloe vera aloe vera barbados aloe, burn plant, first aid plant — aloe vera is the original windowsill remedy. aloe vera is a desert succulent that has been cultivated for thousa skin craft soap skin" data-usedas="fresh" data-lifespan="perennial" data-nutrients="">
               <div class="branch-card">
                 <span class="branch-name">Aloe Vera</span>
@@ -2469,8 +2431,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Aster family</h3><p class="family-latin">Asteraceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Aster family</h3><p class="family-latin">Asteraceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="arnica" data-name="Arnica" data-latin="arnica montana" data-benefits="skin-health movement-and-support" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="" data-soil="sandy well-drained" data-climate="hardy" data-classes="medicinal ornamental" data-search="arnica arnica montana mountain arnica fallkraut wohlverleih bruises sprains muscle pain skin external use only poisonous never swallow helenalin daisy asteraceae summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Arnica</span>
@@ -2582,8 +2544,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Banana family</h3><p class="family-latin">Musaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Banana family</h3><p class="family-latin">Musaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="banana" data-name="Banana" data-latin="musa" data-benefits="" data-nutrients="vitamin-b6 manganese" data-seasons="" data-plant="spring summer" data-sun="full-sun" data-space="ground planter" data-water="high" data-soil="rich well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="banana musa acuminata cavendish gros michel lady finger blue java ice cream red dacca plantain potassium digestion heart tropical craft fibre cloth paper weaving" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Banana</span>
@@ -2594,8 +2556,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Beech family</h3><p class="family-latin">Fagaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Beech family</h3><p class="family-latin">Fagaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="chestnut" data-name="Chestnut" data-latin="castanea spp." data-benefits="" data-nutrients="vitamin-c" data-seasons="summer autumn" data-plant="" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="culinary" data-search="chestnut castanea sativa sweet chestnut chinese chestnut japanese chestnut american chestnut chinquapin beech family fagaceae marron chataigne marrons glaces chestnut flour bread tree hundred horse chestnut blight hypovirulence kuri castagnaccio magosto kestane kebab roasted chestnuts vitamin c summer autumn fresh cooked dried" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Chestnut</span>
@@ -2605,8 +2567,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Birch family</h3><p class="family-latin">Betulaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Birch family</h3><p class="family-latin">Betulaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="birch" data-name="Birch" data-latin="betula spp." data-benefits="urinary-health" data-nutrients="" data-seasons="spring" data-plant="spring autumn" data-sun="full-sun part-shade" data-space="ground" data-water="high" data-soil="any" data-climate="hardy" data-classes="culinary medicinal" data-search="birch betula spp betulaceae birch family paper birch river birch silver birch downy birch sweet birch yellow birch himalayan birch heritage dura-heat grayswood ghost betulin xylitol birch sap syrup urinary spring fresh dried craft" data-usedas="fresh dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Birch</span>
@@ -2616,8 +2578,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Borage family</h3><p class="family-latin">Boraginaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Borage family</h3><p class="family-latin">Boraginaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="borage" data-name="Borage" data-latin="borago officinalis" data-benefits="movement-and-support" data-nutrients="vitamin-a vitamin-c" data-seasons="spring summer" data-plant="spring summer" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="culinary medicinal" data-search="borage borago officinalis boraginaceae borage family comfrey cucumber leaf flower seed gla oil rheumatoid arthritis eczema pimm's grune sosse preboggion pansoti borraja gol gavzaban courage spring summer fresh cooked" data-usedas="fresh cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Borage</span>
@@ -2633,8 +2595,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Bromeliad family</h3><p class="family-latin">Bromeliaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Bromeliad family</h3><p class="family-latin">Bromeliaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="bromeliad" data-name="Bromeliad" data-latin="bromeliaceae" data-benefits="" data-seasons="" data-plant="spring summer" data-sun="part-shade" data-space="ground planter indoors" data-water="regular" data-soil="well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="bromeliad bromeliaceae guzmania scarlet star aechmea urn plant silver vase vriesea flaming sword neoregelia blushing bromeliad tillandsia air plants spanish moss billbergia queens tears cryptanthus earth star dyckia hechtia puya rosette tank fibre chaguar pina cloth pineapple family ornamental craft spring summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Bromeliad</span>
@@ -2650,8 +2612,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Buckwheat family</h3><p class="family-latin">Polygonaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Buckwheat family</h3><p class="family-latin">Polygonaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="buckwheat" data-name="Buckwheat" data-latin="fagopyrum esculentum" data-benefits="digestive-health" data-nutrients="copper manganese magnesium niacin fibre riboflavin phosphorus zinc selenium iron vitamin-b6" data-seasons="summer" data-plant="spring summer" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="any" data-climate="frost-tender" data-classes="culinary" data-search="buckwheat fagopyrum esculentum polygonaceae knotweed family mancan manor manisoba koto kitawase horizon koma tartary soba kasha galette pizzoccheri rutin gluten free fibre magnesium blood sugar digestion summer cooked dried" data-usedas="cooked dried" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Buckwheat</span>
@@ -2673,8 +2635,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Buttercup family</h3><p class="family-latin">Ranunculaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Buttercup family</h3><p class="family-latin">Ranunculaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="aconite" data-name="Aconite" data-latin="aconitum napellus" data-benefits="" data-nutrients="" data-seasons="" data-plant="fall" data-sun="part-shade" data-space="ground" data-water="regular" data-soil="moist well-drained" data-climate="hardy" data-classes="ornamental" data-search="aconite monkshood aconitum napellus wolfsbane queen of poisons buttercup family ranunculaceae lamson aconitine ornamental" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Aconite</span>
@@ -2684,8 +2646,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Cactus family</h3><p class="family-latin">Cactaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Cactus family</h3><p class="family-latin">Cactaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="dragon-fruit" data-name="Dragon Fruit" data-latin="selenicereus spp." data-benefits="digestive-health" data-nutrients="vitamin-c" data-seasons="summer autumn" data-plant="summer" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="rich well-drained" data-climate="frost-tender" data-classes="culinary" data-search="dragon fruit selenicereus hylocereus pitaya pitahaya cactus family cactaceae thanh long huo long guo buah naga vietnamese white bien hoa red american beauty purple haze physical graffiti halley's comet lisa rosa palora summer autumn fresh cooked dried" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Dragon Fruit</span>
@@ -2695,8 +2657,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Carrot family</h3><p class="family-latin">Apiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Carrot family</h3><p class="family-latin">Apiaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="angelica" data-name="Angelica" data-latin="angelica archangelica" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="fall" data-sun="full-sun part-shade" data-space="ground" data-water="high" data-soil="rich moist" data-climate="hardy cool-season" data-classes="culinary medicinal" data-search="angelica angelica archangelica garden angelica norwegian angelica holy ghost radix sancti spiritus apiaceae carrot family kvann hvonn fadnu kvanngard vossakvann niort candied stems gin chartreuse benedictine vermouth absinthe furanocoumarins phytophotodermatitis poison hemlock water hemlock giant hogweed dong quai summer fall fresh cooked" data-usedas="fresh cooked" data-lifespan="biennial">
               <div class="branch-card">
                 <span class="branch-name">Angelica</span>
@@ -2774,8 +2736,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Cashew family</h3><p class="family-latin">Anacardiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Cashew family</h3><p class="family-latin">Anacardiaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="cashew" data-name="Cashew" data-latin="anacardium occidentale" data-benefits="heart-health" data-nutrients="copper magnesium phosphorus zinc iron manganese vitamin-c" data-seasons="spring summer" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="sandy well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="cashew anacardium occidentale caju kaju marañón cashew apple cashew nut anacardiaceae cashew family feni cajuina cajuína kaju katli cashew butter cashew milk cashew cheese cashew nut shell liquid cnsl cardanol anacardic acid allergy tree nut copper magnesium zinc iron goa kerala brazil spring summer fresh cooked dried" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Cashew</span>
@@ -2809,9 +2771,9 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Currant family</h3><p class="family-latin">Grossulariaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Currant family</h3><p class="family-latin">Grossulariaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="black-currant" data-name="Black Currant" data-latin="ribes nigrum" data-benefits="immune-health eye-health" data-nutrients="vitamin-c" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="rich moist well-drained" data-climate="hardy" data-search="black currant ribes nigrum cassis kir ribena ben lomond ben connan ben hope ben sarek titania consort noir de bourgogne blackdown strigs vitamin c eye anthocyanins white pine blister rust immune spring summer grossulariaceae currant craft" data-classes="culinary" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Black Currant</span>
@@ -2827,8 +2789,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Cypress family</h3><p class="family-latin">Cupressaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Cypress family</h3><p class="family-latin">Cupressaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="juniper" data-name="Juniper" data-latin="juniperus communis" data-benefits="digestive-health urinary-health" data-nutrients="" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="culinary" data-search="juniper juniperus communis juniper berries gin jenever genever cypress family cupressaceae sauerkraut game venison pickling spice fruit autumn dried" data-usedas="dried" data-lifespan="perennial" data-spice="fruit">
               <div class="branch-card">
                 <span class="branch-name">Juniper</span>
@@ -2838,8 +2800,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Ebony family</h3><p class="family-latin">Ebenaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Ebony family</h3><p class="family-latin">Ebenaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="persimmon" data-name="Persimmon" data-latin="diospyros kaki" data-benefits="" data-nutrients="vitamin-a" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="hardy" data-classes="culinary medicinal" data-search="persimmon diospyros kaki fuyu jiro izu gosho suruga hachiya saijo tanenashi hiratanenashi tamopan chocolate maru hyakume nishimura wase coffeecake triumph sharon fruit hoshigaki gotgam astringent tannin ebenaceae ebony autumn" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Persimmon</span>
@@ -2848,9 +2810,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Evening Primrose family</h3><p class="family-latin">Onagraceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Evening Primrose family</h3><p class="family-latin">Onagraceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="evening-primrose" data-name="Evening Primrose" data-latin="oenothera biennis" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="fall spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy well-drained" data-climate="hardy" data-classes="medicinal" data-search="evening primrose oenothera biennis evening primrose family onagraceae gla gamma-linolenic acid seed oil eczema king's cure-all night willow-herb sun drops german rampion scabish summer medicinal" data-usedas="" data-lifespan="biennial">
               <div class="branch-card">
                 <span class="branch-name">Evening Primrose</span>
@@ -2859,9 +2821,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Figwort family</h3><p class="family-latin">Scrophulariaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Figwort family</h3><p class="family-latin">Scrophulariaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="mullein" data-name="Mullein" data-latin="verbascum thapsus" data-benefits="respiratory-health" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy" data-climate="hardy" data-classes="medicinal" data-search="mullein verbascum thapsus flowers sore throat cough mucilage seeds poisonous summer craft dye torches" data-usedas="dried" data-lifespan="biennial">
               <div class="branch-card">
                 <span class="branch-name">Mullein</span>
@@ -2871,8 +2833,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Flax family</h3><p class="family-latin">Linaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Flax family</h3><p class="family-latin">Linaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="flax" data-name="Flax" data-latin="linum usitatissimum" data-benefits="blood-sugar-health digestive-health heart-health" data-nutrients="omega-3 fibre copper manganese magnesium thiamin" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="cool-season" data-classes="culinary medicinal" data-search="flax linum usitatissimum linseed linen fibre oil seed omega-3 ala lignans heart blood sugar digestive cholesterol cyanide flax family linaceae summer cooked" data-usedas="cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Flax</span>
@@ -2882,8 +2844,19 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Ginger family</h3><p class="family-latin">Zingiberaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Gesneriad family</h3><p class="family-latin">Gesneriaceae</p></div>
+          <div class="family-plants">
+            <div class="branch" tabindex="0" data-id="african-violet" data-name="African Violet" data-latin="streptocarpus ionanthus" data-benefits="" data-nutrients="" data-seasons="" data-plant="spring" data-sun="part-shade shade" data-space="planter indoors" data-water="regular" data-soil="well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="african violet streptocarpus ionanthus saintpaulia ionantha usambara violet gesneriad houseplant leaf cutting february birth flower spring ornamental" data-usedas="" data-lifespan="perennial">
+              <div class="branch-card">
+                <span class="branch-name">African Violet</span>
+                <span class="branch-latin">Streptocarpus ionanthus</span>
+                <span class="use-tags"><span class="class-badge">Ornamental</span></span></div>
+            </div>
+          </div>
+        </section>
+        <section class="family">
+          <div class="family-head"><h3>Ginger family</h3><p class="family-latin">Zingiberaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="cardamom" data-name="Cardamom" data-latin="elettaria cardamomum" data-benefits="heart-health digestive-health" data-seasons="summer autumn" data-plant="" data-sun="part-shade" data-space="ground planter" data-water="high" data-soil="rich moist well-drained" data-climate="heat-loving frost-tender" data-classes="culinary medicinal" data-search="cardamom elettaria cardamomum queen of spices green pod seeds ginger family zingiberaceae western ghats kerala guatemala coffee buns digestion heart blood pressure summer autumn spice" data-usedas="dried" data-lifespan="perennial" data-spice="seed">
               <div class="branch-card">
                 <span class="branch-name">Cardamom</span>
@@ -2905,19 +2878,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Gesneriad family</h3><p class="family-latin">Gesneriaceae</p></div>
-          <div class="branches">
-            <div class="branch" tabindex="0" data-id="african-violet" data-name="African Violet" data-latin="streptocarpus ionanthus" data-benefits="" data-nutrients="" data-seasons="" data-plant="spring" data-sun="part-shade shade" data-space="planter indoors" data-water="regular" data-soil="well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="african violet streptocarpus ionanthus saintpaulia ionantha usambara violet gesneriad houseplant leaf cutting february birth flower spring ornamental" data-usedas="" data-lifespan="perennial">
-              <div class="branch-card">
-                <span class="branch-name">African Violet</span>
-                <span class="branch-latin">Streptocarpus ionanthus</span>
-                <span class="use-tags"><span class="class-badge">Ornamental</span></span></div>
-            </div>
-          </div>
-        </section>
-        <section class="family">
-          <div class="family-root"><h3>Gourd family</h3><p class="family-latin">Cucurbitaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Gourd family</h3><p class="family-latin">Cucurbitaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="bitter-melon" data-name="Bitter Melon" data-latin="momordica charantia" data-benefits="" data-nutrients="vitamin-c folate" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="any well-drained" data-climate="frost-tender" data-classes="culinary medicinal" data-search="bitter melon momordica charantia karela ampalaya goya kugua cerasee bitter gourd gourd family cucurbitaceae summer cooked blood sugar vitamin c" data-usedas="cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Bitter Melon</span>
@@ -2991,8 +2953,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Grape Vine family</h3><p class="family-latin">Vitaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Grape Vine family</h3><p class="family-latin">Vitaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="grape" data-name="Grape" data-latin="vitis vinifera" data-benefits="" data-seasons="summer autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="culinary medicinal" data-search="grape vitis vinifera vine thompson seedless sultana flame crimson red globe perlette muscat alexandria chardonnay sauvignon blanc riesling pinot noir cabernet merlot syrah shiraz grenache tempranillo airen black corinth raisin wine dolma resveratrol phylloxera vitaceae summer autumn" data-usedas="fresh dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Grape</span>
@@ -3002,8 +2964,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Grass family</h3><p class="family-latin">Poaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Grass family</h3><p class="family-latin">Poaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="bamboo" data-name="Bamboo" data-latin="bambusoideae" data-benefits="" data-nutrients="potassium" data-seasons="spring" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="hardy frost-tender" data-classes="culinary" data-search="bamboo bambusoideae poaceae grass family moso madake sweetshoot giant timber sweet bamboo machiku takenoko menma cyanide taxiphyllin potassium spring cooked craft" data-usedas="cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Bamboo</span>
@@ -3048,9 +3010,9 @@
             </div>
 </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Heather family</h3><p class="family-latin">Ericaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Heather family</h3><p class="family-latin">Ericaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="azalea" data-name="Azalea" data-latin="rhododendron spp." data-benefits="" data-nutrients="" data-seasons="" data-plant="spring autumn" data-sun="part-shade" data-space="ground" data-water="regular" data-soil="rich moist well-drained" data-climate="" data-classes="ornamental" data-search="azalea rhododendron kurume satsuki ghent mollis knap hill exbury hinodegiri coral bells gibraltar snow heath family ericaceae spring autumn" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Azalea</span>
@@ -3071,9 +3033,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Hemp family</h3><p class="family-latin">Cannabaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Hemp family</h3><p class="family-latin">Cannabaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="cannabis" data-name="Cannabis" data-latin="cannabis sativa" data-benefits="digestive-health mental-health" data-seasons="summer autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="rich well-drained" data-climate="" data-classes="medicinal culinary" data-search="cannabis cannabis sativa a tall, fast-growing annual in the hemp family, cannabaceae — the same family as hops — native to central asia and now grown in temperate regions all over the world. cannabis is a single species with two very different crops digestion sleep summer autumn craft hemp fibre cloth rope paper" data-usedas="" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Cannabis</span>
@@ -3089,8 +3051,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Honeysuckle family</h3><p class="family-latin">Caprifoliaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Honeysuckle family</h3><p class="family-latin">Caprifoliaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="valerian" data-name="Valerian" data-latin="valeriana officinalis" data-benefits="sleep" data-seasons="autumn" data-plant="spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="medicinal" data-search="valerian valeriana officinalis a tall perennial native to europe and asia, with flat heads of sweet-scented pink-white flowers in early summer. the root — dug in autumn, and strong-smelling once dried, with a smell often compared to old socks — is th sleep autumn craft" data-usedas="dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Valerian</span>
@@ -3100,8 +3062,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Iris family</h3><p class="family-latin">Iridaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Iris family</h3><p class="family-latin">Iridaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="saffron" data-name="Saffron" data-latin="crocus sativus" data-benefits="mental-health hormone-health eye-health" data-seasons="autumn" data-plant="summer" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy well-drained" data-climate="hardy" data-classes="culinary medicinal" data-search="saffron crocus sativus stigma crocin safranal picrocrocin kashmiri mongra lacha aquila spanish la mancha iran pampore navelli depression premenstrual macular iris iridaceae iris family spice autumn dried" data-usedas="dried" data-lifespan="perennial" data-spice="stigma">
               <div class="branch-card">
                 <span class="branch-name">Saffron</span>
@@ -3110,10 +3072,9 @@
             </div>
           </div>
         </section>
-
         <section class="family">
-          <div class="family-root"><h3>Jojoba family</h3><p class="family-latin">Simmondsiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Jojoba family</h3><p class="family-latin">Simmondsiaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="jojoba" data-name="Jojoba" data-latin="simmondsia chinensis" data-benefits="" data-nutrients="" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy well-drained" data-climate="heat-loving frost-tender" data-classes="ornamental" data-search="jojoba simmondsia chinensis jojoba family simmondsiaceae sonoran desert goat nut liquid wax carrier oil skin hair spring autumn ornamental" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Jojoba</span>
@@ -3122,10 +3083,9 @@
             </div>
           </div>
         </section>
-
         <section class="family">
-          <div class="family-root"><h3>Kiwi family</h3><p class="family-latin">Actinidiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Kiwi family</h3><p class="family-latin">Actinidiaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="kiwi" data-name="Kiwi" data-latin="actinidia chinensis var. deliciosa" data-benefits="digestive-health immune-health sleep" data-nutrients="vitamin-c potassium" data-seasons="autumn" data-plant="" data-sun="full-sun" data-space="ground" data-water="high" data-soil="rich well-drained" data-climate="hardy" data-classes="culinary" data-search="kiwi actinidia chinensis deliciosa kiwifruit chinese gooseberry mihoutao hayward bruno abbott allison monty greensill blake saanichton vincent hort16a sungold zesy002 hongyang gold vitamin c digestive sleep immune actinidin actinidiaceae autumn" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Kiwi</span>
@@ -3135,8 +3095,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Laurel family</h3><p class="family-latin">Lauraceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Laurel family</h3><p class="family-latin">Lauraceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="avocado" data-name="Avocado" data-latin="persea americana" data-benefits="heart-health digestive-health" data-nutrients="potassium" data-seasons="spring summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="high" data-soil="rich well-drained" data-climate="frost-tender" data-classes="culinary" data-search="avocado persea americana laurel lauraceae hass fuerte bacon zutano pinkerton reed waldin pollock guacamole alligator pear ahuacatl potassium heart digestive fibre monounsaturated spring summer fresh tree evergreen frost-tender mexico" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Avocado</span>
@@ -3158,8 +3118,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Leafflower family</h3><p class="family-latin">Phyllanthaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Leafflower family</h3><p class="family-latin">Phyllanthaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="amla" data-name="Amla" data-latin="phyllanthus emblica" data-benefits="immune-health" data-nutrients="vitamin-c" data-seasons="winter" data-plant="summer" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="any well-drained" data-climate="heat-loving frost-tender" data-classes="culinary medicinal" data-search="amla phyllanthus emblica indian gooseberry amalaki aonla emblic myrobalan dhatri vitamin c immune chyawanprash triphala pickle chutney murabba leafflower family phyllanthaceae winter summer fresh cooked" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Amla</span>
@@ -3169,8 +3129,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Loosestrife family</h3><p class="family-latin">Lythraceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Loosestrife family</h3><p class="family-latin">Lythraceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="pomegranate" data-name="Pomegranate" data-latin="punica granatum" data-benefits="heart-health" data-nutrients="potassium" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="frost-tender" data-classes="culinary medicinal" data-search="pomegranate punica granatum arils juice wonderful granada early angel red eversweet parfianka utah sweet salavatski kazake bhagwa nana blood pressure heart persephone lythraceae autumn" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Pomegranate</span>
@@ -3180,8 +3140,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Madder family</h3><p class="family-latin">Rubiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Madder family</h3><p class="family-latin">Rubiaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="cleavers" data-name="Cleavers" data-latin="galium aparine" data-benefits="" data-nutrients="" data-seasons="spring" data-plant="spring fall" data-sun="part-shade" data-space="ground" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="medicinal culinary" data-search="cleavers galium aparine goosegrass spring tonic diuretic lymphatic skin spring craft dye root" data-usedas="fresh" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Cleavers</span>
@@ -3197,8 +3157,8 @@
             </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Mallow family</h3><p class="family-latin">Malvaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Mallow family</h3><p class="family-latin">Malvaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="cacao" data-name="Cacao" data-latin="theobroma cacao" data-benefits="heart-health" data-nutrients="" data-seasons="" data-plant="" data-sun="part-shade" data-space="ground" data-water="high" data-soil="rich moist well-drained" data-climate="frost-tender" data-classes="culinary" data-search="cacao theobroma cacao mallow family malvaceae chocolate cocoa cocoa powder cocoa butter chocolate bar criollo forastero trinitario nacional arriba xocolatl quetzalcoatl maya aztec olmec cauliflory flavanols theobromine fresh cooked dried tropical evergreen tree" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Cacao</span>
@@ -3232,8 +3192,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Mint family</h3><p class="family-latin">Lamiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Mint family</h3><p class="family-latin">Lamiaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="basil" data-name="Basil" data-latin="ocimum basilicum" data-benefits="" data-nutrients="vitamin-a" data-seasons="spring summer" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="high" data-soil="rich well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="basil ocimum basilicum sweet basil king of herbs genovese thai siam queen lemon kemangi purple ruffles dark opal african blue pesto caprese pistou reyhan sabja falooda vitamin k vitamin a linalool eugenol mint family lamiaceae spring summer" data-usedas="fresh cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Basil</span>
@@ -3309,8 +3269,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Morning Glory family</h3><p class="family-latin">Convolvulaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Morning Glory family</h3><p class="family-latin">Convolvulaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="sweet-potato" data-name="Sweet Potato" data-latin="ipomoea batatas" data-benefits="digestive-health immune-health eye-health heart-health blood-sugar-health" data-nutrients="vitamin-a vitamin-c calcium iron potassium" data-seasons="summer autumn" data-plant="summer" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="sandy well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="sweet potato ipomoea batatas beauregard garnet jewel murasaki okinawan leaves beta-carotene polyphenols digestion immunity vision heart blood sugar vitamin a summer autumn leaves" data-usedas="cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Sweet Potato</span>
@@ -3320,9 +3280,9 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Moschatel family</h3><p class="family-latin">Adoxaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Moschatel family</h3><p class="family-latin">Adoxaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="elderberry" data-name="Elderberry" data-latin="sambucus nigra" data-benefits="immune-health digestive-health" data-nutrients="vitamin-c" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="rich moist well-drained" data-climate="hardy" data-search="elderberry sambucus nigra elderflower sambucol flu influenza cold immune digestion vitamin c fibre adams york nova bob gordon wyldewood ranch haschberg samdal sampo black lace black beauty cordial wine cook berries spring summer adoxaceae moschatel craft" data-classes="culinary medicinal" data-usedas="fresh cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Elderberry</span>
@@ -3331,9 +3291,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Mulberry family</h3><p class="family-latin">Moraceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Mulberry family</h3><p class="family-latin">Moraceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="breadfruit" data-name="Breadfruit" data-latin="artocarpus altilis" data-benefits="" data-nutrients="vitamin-c fibre potassium" data-seasons="summer autumn" data-plant="" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="rich well-drained" data-climate="heat-loving frost-tender" data-classes="culinary medicinal" data-search="breadfruit artocarpus altilis ulu uru rimas arbre a pain bounty bligh maafala puou afara meion meinpadahk flour gluten free blood sugar glycemic moraceae mulberry pacific hawaii tahiti caribbean summer autumn" data-usedas="cooked dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Breadfruit</span>
@@ -3361,8 +3321,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Mustard family</h3><p class="family-latin">Brassicaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Mustard family</h3><p class="family-latin">Brassicaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="arugula" data-name="Arugula" data-latin="eruca vesicaria subsp. sativa" data-benefits="" data-nutrients="vitamin-k folate vitamin-c vitamin-a calcium" data-seasons="spring autumn" data-plant="spring fall" data-sun="full-sun part-shade" data-space="ground planter" data-water="regular" data-soil="rich well-drained" data-climate="cool-season" data-classes="culinary" data-search="arugula rocket roquette rucola eruca vesicaria sativa astro sylvetta wild rocket mustard salad leaf spring autumn culinary" data-usedas="" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Arugula</span>
@@ -3441,8 +3401,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Myrtle family</h3><p class="family-latin">Myrtaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Myrtle family</h3><p class="family-latin">Myrtaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="allspice" data-name="Allspice" data-latin="pimenta dioica" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="allspice pimenta dioica jamaica pepper pimento myrtle pepper jerk baharat mole pumpkin pie spice myrtaceae myrtle family spice fruit summer dried" data-usedas="dried" data-lifespan="perennial" data-spice="fruit">
               <div class="branch-card">
                 <span class="branch-name">Allspice</span>
@@ -3458,8 +3418,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Nance family</h3><p class="family-latin">Malpighiaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Nance family</h3><p class="family-latin">Malpighiaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="acerola" data-name="Acerola" data-latin="malpighia emarginata" data-benefits="immune-health" data-nutrients="vitamin-a vitamin-c" data-seasons="summer autumn" data-plant="" data-sun="full-sun" data-space="ground planter" data-water="" data-soil="well-drained" data-climate="frost-tender" data-classes="culinary" data-search="acerola malpighia emarginata barbados cherry west indian cherry puerto rican cherry cereza vitamin c immune fruit brazil caribbean summer autumn nance" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Acerola</span>
@@ -3469,8 +3429,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Nasturtium family</h3><p class="family-latin">Tropaeolaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Nasturtium family</h3><p class="family-latin">Tropaeolaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="nasturtium" data-name="Nasturtium" data-latin="tropaeolum majus" data-benefits="immune-health" data-nutrients="vitamin-c" data-seasons="spring summer" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="well-drained" data-climate="frost-tender" data-classes="culinary" data-search="nasturtium tropaeolum majus indian cress poor man's capers vitamin c mustard oil trap crop monet giverny nasturtium family tropaeolaceae spring summer fresh" data-usedas="fresh" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Nasturtium</span>
@@ -3480,8 +3440,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Nettle family</h3><p class="family-latin">Urticaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Nettle family</h3><p class="family-latin">Urticaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="nettle" data-name="Nettle" data-latin="urtica dioica" data-benefits="bone-health urinary-health" data-nutrients="vitamin-k calcium manganese fibre magnesium riboflavin vitamin-a" data-seasons="spring autumn" data-plant="spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="medicinal culinary" data-search="nettle urtica dioica stinging leaf root prostate urinary diuretic joint pain hay fever fibre butterflies compost craft fibre cloth rope nets" data-usedas="fresh dried cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Nettle</span>
@@ -3491,8 +3451,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Nightshade family</h3><p class="family-latin">Solanaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Nightshade family</h3><p class="family-latin">Solanaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="ashwagandha" data-name="Ashwagandha" data-latin="withania somnifera" data-benefits="mental-health sleep" data-nutrients="" data-seasons="summer autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="sandy well-drained" data-climate="heat-loving frost-tender" data-classes="medicinal" data-search="ashwagandha withania somnifera indian ginseng winter cherry solanaceae nightshade family ayurveda rasayana balya asgandh adaptogen withanolides ksm-66 sensoril stress cortisol sleep insomnia testosterone thyroid liver denmark summer autumn dried" data-usedas="dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Ashwagandha</span>
@@ -3533,9 +3493,9 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Oleaster family</h3><p class="family-latin">Elaeagnaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Oleaster family</h3><p class="family-latin">Elaeagnaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="sea-buckthorn" data-name="Sea Buckthorn" data-latin="hippophae rhamnoides" data-benefits="immune-health eye-health" data-nutrients="vitamin-c" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="sandy well-drained" data-climate="hardy" data-search="sea buckthorn hippophae rhamnoides oblepikha shaji chatsargana omega-7 palmitoleic seed oil pulp oil vitamin c immune eye dry eye chuyskaya titan leikora hergo askola frugana pollmix spring autumn elaeagnaceae oleaster craft" data-classes="culinary" data-usedas="cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Sea Buckthorn</span>
@@ -3545,8 +3505,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Olive family</h3><p class="family-latin">Oleaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Olive family</h3><p class="family-latin">Oleaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="olive" data-name="Olive" data-latin="olea europaea" data-benefits="heart-health blood-sugar-health" data-nutrients="vitamin-e" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="frost-tender" data-classes="culinary medicinal" data-search="olive olea europaea oil extra virgin arbequina arbosana koroneiki picual frantoio leccino coratina manzanilla kalamata kalamon mission picholine gordal hojiblanca nocellara del belice chemlali swan hill predimed heart blood sugar mediterranean oleaceae autumn" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Olive</span>
@@ -3556,8 +3516,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Orchid family</h3><p class="family-latin">Orchidaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Orchid family</h3><p class="family-latin">Orchidaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="vanilla" data-name="Vanilla" data-latin="vanilla planifolia" data-benefits="" data-seasons="spring" data-plant="" data-sun="part-shade" data-space="ground planter indoors" data-water="regular" data-soil="rich well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="vanilla vanilla planifolia orchid pod bean vanillin bourbon mexican tahitian madagascar reunion edmond albius handa mansa variegata spice orchidaceae orchid family fruit spring dried" data-usedas="dried" data-lifespan="perennial" data-spice="fruit">
               <div class="branch-card">
                 <span class="branch-name">Vanilla</span>
@@ -3567,8 +3527,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Palm family</h3><p class="family-latin">Arecaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Palm family</h3><p class="family-latin">Arecaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="coconut" data-name="Coconut" data-latin="cocos nucifera" data-benefits="digestive-health" data-nutrients="" data-seasons="spring summer" data-plant="" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="sandy well-drained" data-climate="frost-tender" data-classes="culinary" data-search="coconut cocos nucifera palm family arecaceae tree of life kalpa vriksha coconut water coconut milk coconut oil coir copra buko gata tuba thembili king coconut malayan dwarf maypan spring summer fresh cooked digestive health fibre potassium tropical frost tender" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Coconut</span>
@@ -3583,10 +3543,9 @@
             </div>
           </div>
         </section>
-
-<section class="family">
-          <div class="family-root"><h3>Papaya family</h3><p class="family-latin">Caricaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Papaya family</h3><p class="family-latin">Caricaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="papaya" data-name="Papaya" data-latin="carica papaya" data-benefits="immune-health digestive-health" data-nutrients="vitamin-a vitamin-c potassium" data-seasons="" data-plant="spring summer" data-sun="full-sun" data-space="ground planter" data-water="regular" data-soil="well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="papaya carica papaya mesoamerica maya ababai lechosa fruta bomba solo kapoho rainbow sunup maradol red lady tainung papain enzyme green ripe som tam atchara tinola vitamin c lycopene folate immune digestion spring summer caricaceae" data-usedas="fresh cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Papaya</span>
@@ -3596,8 +3555,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Passionflower family</h3><p class="family-latin">Passifloraceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Passionflower family</h3><p class="family-latin">Passifloraceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="damiana" data-name="Damiana" data-latin="turnera diffusa" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="frost-tender" data-classes="medicinal" data-search="damiana turnera diffusa aphrodisiaca passionflower family passifloraceae hierba de la pastora hierba del venado oreganillo love herb mexican damiana liqueur margarita maya guaycura baja california national formulary summer medicinal dried" data-usedas="dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Damiana</span>
@@ -3613,8 +3572,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Pea family</h3><p class="family-latin">Fabaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Pea family</h3><p class="family-latin">Fabaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="alfalfa" data-name="Alfalfa" data-latin="medicago sativa" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="spring autumn" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="culinary" data-search="alfalfa medicago sativa lucerne sprouts hay green manure nitrogen fixing pea family fabaceae forage seed summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Alfalfa</span>
@@ -3673,8 +3632,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Pepper family</h3><p class="family-latin">Piperaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Pepper family</h3><p class="family-latin">Piperaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="black-pepper" data-name="Black Pepper" data-latin="piper nigrum" data-benefits="" data-seasons="" data-plant="spring" data-sun="part-shade" data-space="ground planter" data-water="regular" data-soil="rich moist well-drained" data-climate="heat-loving frost-tender" data-classes="culinary medicinal" data-search="black pepper piper nigrum maricha kali mirch black gold king of spices hu jiao piperine malabar coast kerala coorg tellicherry lampong sarawak kampot trikatu ayurveda spice piperaceae pepper family fruit dried" data-usedas="dried" data-lifespan="perennial" data-spice="fruit">
               <div class="branch-card">
                 <span class="branch-name">Black Pepper</span>
@@ -3683,10 +3642,9 @@
             </div>
           </div>
         </section>
-
         <section class="family">
-          <div class="family-root"><h3>Pink family</h3><p class="family-latin">Caryophyllaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Pink family</h3><p class="family-latin">Caryophyllaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="chickweed" data-name="Chickweed" data-latin="stellaria media" data-benefits="" data-nutrients="vitamin-c potassium magnesium" data-seasons="spring autumn" data-plant="spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="cool-season" data-classes="medicinal culinary" data-search="chickweed stellaria media skin itching poultice tea digestion throat spring green vitamin c spring digestion" data-usedas="fresh cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Chickweed</span>
@@ -3696,19 +3654,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Poppy family</h3><p class="family-latin">Papaveraceae</p></div>
-          <div class="branches">
-<div class="branch" tabindex="0" data-id="bleeding-heart" data-name="Bleeding Heart" data-latin="lamprocapnos spectabilis" data-benefits="" data-nutrients="" data-seasons="spring" data-plant="fall spring" data-sun="part-shade" data-space="ground" data-water="high" data-soil="rich moist well-drained" data-climate="hardy" data-classes="ornamental" data-search="bleeding heart lamprocapnos spectabilis dicentra spectabilis poppy family papaveraceae alba valentine gold heart ruby gold white gold yellow leaf cupid purse peony lady in a bath lyre flower poisonous spring" data-usedas="" data-lifespan="perennial">
-              <div class="branch-card">
-                <span class="branch-name">Bleeding Heart</span>
-                <span class="branch-latin">Lamprocapnos spectabilis</span>
-                <span class="use-tags"><span class="class-badge">Ornamental</span></span></div>
-            </div>
-          </div>
-        </section>
-        <section class="family">
-          <div class="family-root"><h3>Plantain family</h3><p class="family-latin">Plantaginaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Plantain family</h3><p class="family-latin">Plantaginaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="plantain" data-name="Plantain" data-latin="plantago major" data-benefits="digestive-health respiratory-health skin-health wound-care" data-seasons="summer" data-plant="spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="regular" data-soil="any" data-climate="hardy" data-classes="medicinal" data-search="plantain plantago major broadleaf leaf wounds scrapes bites skin digestion stomach seeds psyllium mucilage bowels digestion craft salve balm" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Plantain</span>
@@ -3718,8 +3665,19 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Prayer Plant family</h3><p class="family-latin">Marantaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Poppy family</h3><p class="family-latin">Papaveraceae</p></div>
+          <div class="family-plants">
+<div class="branch" tabindex="0" data-id="bleeding-heart" data-name="Bleeding Heart" data-latin="lamprocapnos spectabilis" data-benefits="" data-nutrients="" data-seasons="spring" data-plant="fall spring" data-sun="part-shade" data-space="ground" data-water="high" data-soil="rich moist well-drained" data-climate="hardy" data-classes="ornamental" data-search="bleeding heart lamprocapnos spectabilis dicentra spectabilis poppy family papaveraceae alba valentine gold heart ruby gold white gold yellow leaf cupid purse peony lady in a bath lyre flower poisonous spring" data-usedas="" data-lifespan="perennial">
+              <div class="branch-card">
+                <span class="branch-name">Bleeding Heart</span>
+                <span class="branch-latin">Lamprocapnos spectabilis</span>
+                <span class="use-tags"><span class="class-badge">Ornamental</span></span></div>
+            </div>
+          </div>
+        </section>
+        <section class="family">
+          <div class="family-head"><h3>Prayer Plant family</h3><p class="family-latin">Marantaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="calathea" data-name="Calathea" data-latin="calathea spp. (most houseplant kinds now goeppertia spp.)" data-benefits="" data-nutrients="" data-seasons="spring summer" data-plant="spring" data-sun="part-shade" data-space="planter indoors" data-water="regular" data-soil="moist well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="calathea goeppertia orbifolia prayer plant marantaceae spring summer ornamental" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Calathea</span>
@@ -3729,8 +3687,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Purslane family</h3><p class="family-latin">Portulacaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Purslane family</h3><p class="family-latin">Portulacaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="purslane" data-name="Purslane" data-latin="portulaca oleracea" data-benefits="" data-nutrients="vitamin-c magnesium manganese copper potassium" data-seasons="summer" data-plant="summer" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="sandy" data-climate="heat-loving" data-classes="culinary" data-search="purslane portulaca oleracea omega-3 alpha-linolenic acid leaves stems seeds vegetable potassium magnesium succulent liver" data-usedas="fresh cooked" data-lifespan="annual">
               <div class="branch-card">
                 <span class="branch-name">Purslane</span>
@@ -3740,8 +3698,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Rose family</h3><p class="family-latin">Rosaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Rose family</h3><p class="family-latin">Rosaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="agrimony" data-name="Agrimony" data-latin="agrimonia eupatoria" data-benefits="digestive-health skin-health wound-care" data-nutrients="" data-seasons="summer" data-plant="spring autumn" data-sun="full-sun part-shade" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="hardy" data-classes="medicinal" data-search="agrimony agrimonia eupatoria church steeples cockeburr sticklewort liverwort rose family rosaceae garclive egrimoyne tannin diarrhoea gargle wound summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Agrimony</span>
@@ -3806,8 +3764,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Rue family</h3><p class="family-latin">Rutaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Rue family</h3><p class="family-latin">Rutaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="common-rue" data-name="Common Rue" data-latin="ruta graveolens" data-benefits="" data-nutrients="" data-seasons="summer" data-plant="fall spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="ornamental" data-search="common rue ruta graveolens rue garden rue herb of grace herb of repentance ruda arruda rutaceae rue family citrus family jackmans blue blue beauty blue mound variegata phototoxic poisonous swallowtail knot garden grappa alla ruta summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Common Rue</span>
@@ -3841,8 +3799,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Sapodilla family</h3><p class="family-latin">Sapotaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Sapodilla family</h3><p class="family-latin">Sapotaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="argan" data-name="Argan" data-latin="argania spinosa" data-benefits="heart-health skin-health" data-nutrients="" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="any" data-climate="frost-tender" data-classes="culinary" data-search="argan argania spinosa morocco amlou oil skin heart sapodilla family sapotaceae summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Argan</span>
@@ -3857,9 +3815,9 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Saxifrage family</h3><p class="family-latin">Saxifragaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Saxifrage family</h3><p class="family-latin">Saxifragaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="astilbe" data-name="Astilbe" data-latin="astilbe spp." data-benefits="" data-nutrients="" data-seasons="summer" data-plant="spring autumn" data-sun="part-shade" data-space="ground" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="ornamental" data-search="astilbe false spirea false goat's beard arendsii fanal deutschland peach blossom sprite saxifrage family saxifragaceae summer" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Astilbe</span>
@@ -3869,8 +3827,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Schisandra family</h3><p class="family-latin">Schisandraceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Schisandra family</h3><p class="family-latin">Schisandraceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="schisandra" data-name="Schisandra" data-latin="schisandra chinensis" data-benefits="" data-seasons="autumn" data-plant="spring" data-sun="full-sun part-shade" data-space="ground" data-water="regular" data-soil="rich moist well-drained" data-climate="hardy" data-search="schisandra schisandra chinensis wu wei zi omija five flavour adaptogen limonnik eastern prince liver lignans schisandrin drug interactions cyp3a4 tea dried spring autumn schisandraceae spice" data-classes="culinary" data-usedas="fresh dried" data-lifespan="perennial" data-spice="fruit">
               <div class="branch-card">
                 <span class="branch-name">Schisandra</span>
@@ -3885,9 +3843,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Spurge family</h3><p class="family-latin">Euphorbiaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Spurge family</h3><p class="family-latin">Euphorbiaceae</p></div>
+          <div class="family-plants">
             <div class="branch" tabindex="0" data-id="cassava" data-name="Cassava" data-latin="manihot esculenta" data-benefits="" data-nutrients="vitamin-c manganese copper" data-seasons="autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="heat-loving frost-tender" data-classes="culinary" data-search="cassava manihot esculenta manioc yuca tapioca root leaf cyanide linamarin bitter sweet farinha gari fufu attiéké saka-saka digestion fibre gluten-free spring autumn spurge craft" data-usedas="cooked" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Cassava</span>
@@ -3897,8 +3855,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>St. John&#x27;s Wort family</h3><p class="family-latin">Hypericaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>St. John&#x27;s Wort family</h3><p class="family-latin">Hypericaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="st-johns-wort" data-name="St. John&#x27;s Wort" data-latin="hypericum perforatum" data-benefits="skin-health mental-health" data-seasons="summer" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="low" data-soil="well-drained" data-climate="hardy" data-classes="medicinal" data-search="st johns wort hypericum perforatum depression interactions contraceptive transplant warfarin serotonin sunlight summer skin craft dye" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">St. John&#x27;s Wort</span>
@@ -3907,9 +3865,9 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Tea family</h3><p class="family-latin">Theaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Tea family</h3><p class="family-latin">Theaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="tea" data-name="Tea" data-latin="camellia sinensis" data-benefits="heart-health" data-nutrients="" data-seasons="spring" data-plant="spring" data-sun="full-sun part-shade" data-space="ground planter" data-water="high" data-soil="rich well-drained" data-climate="hardy" data-classes="culinary medicinal" data-search="tea camellia sinensis cha green tea black tea oolong white tea pu-erh matcha sencha catechins egcg l-theanine caffeine heart cholesterol blood pressure assam darjeeling theaceae tea family spring fresh dried" data-usedas="fresh dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Tea</span>
@@ -3918,20 +3876,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Violet family</h3><p class="family-latin">Violaceae</p></div>
-          <div class="branches">
-<div class="branch" tabindex="0" data-id="violet" data-name="Violet" data-latin="viola spp." data-benefits="respiratory-health sleep" data-nutrients="" data-seasons="spring" data-plant="spring" data-sun="part-shade" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="medicinal culinary" data-search="violet viola leaves flowers syrup cough vitamins mucilage salicylate fritillary spring skin craft perfume candied" data-usedas="fresh dried" data-lifespan="perennial">
-              <div class="branch-card">
-                <span class="branch-name">Violet</span>
-                <span class="branch-latin">Viola spp.</span>
-                <span class="use-tags"><span class="class-badge">Culinary</span><span class="class-badge">Medicinal</span></span></div>
-            </div>
-          </div>
-        </section>
-                <section class="family">
-          <div class="family-root"><h3>Verbena family</h3><p class="family-latin">Verbenaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Verbena family</h3><p class="family-latin">Verbenaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="sweet-almond-bush" data-name="Sweet Almond Bush" data-latin="aloysia virgata" data-benefits="" data-nutrients="" data-seasons="summer autumn" data-plant="spring" data-sun="full-sun" data-space="ground planter" data-water="low" data-soil="well-drained" data-climate="frost-tender" data-classes="ornamental" data-search="sweet almond bush aloysia virgata sweet almond verbena incense bush white almond bush tree verbena verbena family verbenaceae lemon verbena not almond no almonds summer autumn" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Sweet Almond Bush</span>
@@ -3940,9 +3887,20 @@
             </div>
           </div>
         </section>
-                <section class="family">
-          <div class="family-root"><h3>Walnut family</h3><p class="family-latin">Juglandaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Violet family</h3><p class="family-latin">Violaceae</p></div>
+          <div class="family-plants">
+<div class="branch" tabindex="0" data-id="violet" data-name="Violet" data-latin="viola spp." data-benefits="respiratory-health sleep" data-nutrients="" data-seasons="spring" data-plant="spring" data-sun="part-shade" data-space="ground planter" data-water="high" data-soil="rich moist" data-climate="hardy" data-classes="medicinal culinary" data-search="violet viola leaves flowers syrup cough vitamins mucilage salicylate fritillary spring skin craft perfume candied" data-usedas="fresh dried" data-lifespan="perennial">
+              <div class="branch-card">
+                <span class="branch-name">Violet</span>
+                <span class="branch-latin">Viola spp.</span>
+                <span class="use-tags"><span class="class-badge">Culinary</span><span class="class-badge">Medicinal</span></span></div>
+            </div>
+          </div>
+        </section>
+        <section class="family">
+          <div class="family-head"><h3>Walnut family</h3><p class="family-latin">Juglandaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="walnut" data-name="Walnut" data-latin="juglans regia" data-benefits="heart-health" data-nutrients="manganese omega-3" data-seasons="spring autumn" data-plant="" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="hardy" data-classes="culinary" data-search="walnut juglans regia english walnut persian walnut kernel shell husk ala omega-3 manganese copper cholesterol heart waha juglone nocino pickled walnuts chandler howard juglandaceae walnut family spring autumn fresh dried" data-usedas="fresh dried" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Walnut</span>
@@ -3952,8 +3910,8 @@
           </div>
         </section>
         <section class="family">
-          <div class="family-root"><h3>Willow family</h3><p class="family-latin">Salicaceae</p></div>
-          <div class="branches">
+          <div class="family-head"><h3>Willow family</h3><p class="family-latin">Salicaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="aspen" data-name="Aspen" data-latin="populus tremuloides" data-benefits="" data-nutrients="" data-seasons="spring autumn" data-plant="spring" data-sun="full-sun" data-space="ground" data-water="regular" data-soil="well-drained" data-climate="hardy" data-classes="medicinal ornamental" data-search="aspen populus tremuloides quaking aspen trembling aspen quakies salicaceae willow family pando fishlake utah salicin aspirin poplar prairie gold mountain sentinel prairie skyrise erecta spring autumn" data-usedas="" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Aspen</span>
@@ -3962,9 +3920,9 @@
             </div>
           </div>
         </section>
-<section class="family">
-          <div class="family-root"><h3>Wood Sorrel family</h3><p class="family-latin">Oxalidaceae</p></div>
-          <div class="branches">
+        <section class="family">
+          <div class="family-head"><h3>Wood Sorrel family</h3><p class="family-latin">Oxalidaceae</p></div>
+          <div class="family-plants">
 <div class="branch" tabindex="0" data-id="sorrel" data-name="Sorrel (Wood Sorrel)" data-latin="oxalis spp." data-benefits="" data-nutrients="" data-seasons="summer" data-plant="spring" data-sun="full-sun part-shade shade" data-space="ground planter" data-water="regular" data-soil="any" data-climate="hardy" data-classes="culinary" data-search="sorrel wood sorrel oxalis leaves flowers seed pods oxalic acid vitamin c small amounts craft" data-usedas="fresh" data-lifespan="perennial">
               <div class="branch-card">
                 <span class="branch-name">Sorrel (Wood Sorrel)</span>
@@ -3974,9 +3932,7 @@
           </div>
         </section>
       </div>
-      </div></div></div>
-      
-      <div class="empty" id="treeEmpty"><p style="margin:0">No entries match. Clear the search or filters to see the full library.</p></div>
+      <div class="empty" id="familiesEmpty"><p style="margin:0">No entries match. Clear the search or filters to see the full library.</p></div>
     </section>
 
   </div>
@@ -27950,8 +27906,8 @@
   var NUTRIENT_LABELS = { calcium:'Calcium', copper:'Copper', fibre:'Fiber', folate:'Folate', iron:'Iron', magnesium:'Magnesium', manganese:'Manganese', potassium:'Potassium', 'vitamin-a':'Vitamin A', 'vitamin-c':'Vitamin C', 'vitamin-e':'Vitamin E', 'vitamin-k':'Vitamin K', zinc:'Zinc' };
   var branches = Array.prototype.slice.call(document.querySelectorAll('.branch'));
   var families = Array.prototype.slice.call(document.querySelectorAll('.family'));
-  var treeView = document.getElementById('treeView');
-  var treeEmpty = document.getElementById('treeEmpty');
+  var familiesView = document.getElementById('familiesView');
+  var familiesEmpty = document.getElementById('familiesEmpty');
   var indexSection = document.querySelector('.index');
   var entryText = {};
   document.querySelectorAll('.entry-view').forEach(function(v){ entryText[v.id.replace('entry-','')] = v.textContent.toLowerCase(); });
@@ -27995,61 +27951,6 @@
   branches.forEach(function(b){
     var bc = b.querySelector('.branch-card');
     if(bc) bc.appendChild(buildGardenTags(b));
-  });
-
-  // Plant Families view: the same cards, grouped under family headings.
-  // Built from the tree's own family groups, so the families and their
-  // plants always match the tree. Plants run A-Z inside each family.
-  var familiesView = document.getElementById('familiesView');
-  var familiesGroups = document.getElementById('familiesGroups');
-  var familiesEmpty = document.getElementById('familiesEmpty');
-  var famCards = [];
-  var famBlocks = [];
-  var cardById = {};
-  cards.forEach(function(c){ cardById[c.getAttribute('data-id')] = c; });
-  families.forEach(function(f){
-    var fRoot = f.querySelector('.family-root');
-    var fName = (fRoot && fRoot.querySelector('h3')) ? fRoot.querySelector('h3').textContent : '';
-    var fLatin = (fRoot && fRoot.querySelector('.family-latin')) ? fRoot.querySelector('.family-latin').textContent : '';
-    var block = document.createElement('section');
-    block.className = 'family-block';
-    var head = document.createElement('div');
-    head.className = 'family-head';
-    var h = document.createElement('h3');
-    h.textContent = fName;
-    head.appendChild(h);
-    var lat = document.createElement('span');
-    lat.className = 'fam-latin';
-    lat.textContent = fLatin;
-    head.appendChild(lat);
-    var note = document.createElement('span');
-    note.className = 'fam-note';
-    head.appendChild(note);
-    block.appendChild(head);
-    var g = document.createElement('div');
-    g.className = 'grid';
-    block.appendChild(g);
-    var ids = [];
-    Array.prototype.forEach.call(f.querySelectorAll('.branch'), function(b){ ids.push(b.getAttribute('data-id')); });
-    ids.sort(function(a, b){
-      var na = (cardById[a] ? cardById[a].getAttribute('data-name') : a).toLowerCase();
-      var nb = (cardById[b] ? cardById[b].getAttribute('data-name') : b).toLowerCase();
-      return na < nb ? -1 : na > nb ? 1 : 0;
-    });
-    var n = 0;
-    ids.forEach(function(id){
-      var src = cardById[id];
-      if(!src) return;
-      var clone = src.cloneNode(true);
-      clone.addEventListener('click', function(){ openEntry(id); });
-      clone.addEventListener('keydown', function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openEntry(id); } });
-      g.appendChild(clone);
-      famCards.push(clone);
-      n++;
-    });
-    note.textContent = n === 1 ? '1 plant' : n + ' plants';
-    familiesGroups.appendChild(block);
-    famBlocks.push(block);
   });
 
   function matches(el){
@@ -28197,20 +28098,15 @@
       }
     });
     branches.forEach(function(b){ b.style.display = matches(b) ? '' : 'none'; });
-    famCards.forEach(function(c){ c.style.display = matches(c) ? '' : 'none'; });
     families.forEach(function(f){
       var any = Array.prototype.some.call(f.querySelectorAll('.branch'), function(b){ return b.style.display!=='none'; });
       f.style.display = any ? '' : 'none';
-    });
-    famBlocks.forEach(function(blk){
-      var anyFam = Array.prototype.some.call(blk.querySelectorAll('.card'), function(c){ return c.style.display!=='none'; });
-      blk.hidden = !anyFam;
     });
     // Order what is shown by search rank, best first; ties keep the
     // order the entries already sit in (A-Z). Cards move inside the
     // grid, branches inside their own family, and family sections
     // follow their best-ranked visible branch, so the plant being
-    // searched for comes first in both views. With no query every
+    // searched for comes first in the family list. With no query every
     // rank is 0 and this puts everything back in its original place.
     var rankedCards = cards.map(function(c, i){ return { el:c, i:i, r:searchRank(c) }; });
     rankedCards.sort(function(a, b){ return (a.r-b.r) || (a.i-b.i); });
@@ -28227,15 +28123,8 @@
       g.sort(function(a, b){ return (a.r-b.r) || (a.i-b.i); });
       g.forEach(function(x){ branchParents[gi].appendChild(x.el); });
     });
-    famBlocks.forEach(function(blk){
-      var gEl = blk.querySelector('.grid');
-      if(!gEl) return;
-      var items = Array.prototype.slice.call(gEl.querySelectorAll('.card')).map(function(c, i){ return { el:c, i:i, r:searchRank(c) }; });
-      items.sort(function(a, b){ return (a.r-b.r) || (a.i-b.i); });
-      items.forEach(function(x){ gEl.appendChild(x.el); });
-    });
-    var treeGroups = document.getElementById('treeGroups');
-    if(treeGroups){
+    var familiesGroups = document.getElementById('familiesGroups');
+    if(familiesGroups){
       var rankedFams = families.map(function(f, i){
         var best = 0;
         if(state.q){
@@ -28247,18 +28136,17 @@
         return { el:f, i:i, r:best };
       });
       rankedFams.sort(function(a, b){ return (a.r-b.r) || (a.i-b.i); });
-      rankedFams.forEach(function(x){ treeGroups.appendChild(x.el); });
+      rankedFams.forEach(function(x){ familiesGroups.appendChild(x.el); });
     }
     empty.classList.toggle('show', visible===0 && !state.season);
     familiesEmpty.classList.toggle('show', visible===0);
-    treeEmpty.classList.toggle('show', visible===0);
     countLine.textContent = visible===1 ? '1 entry' : visible + ' entries';
     refreshPicked();
     refreshHealthBlock();
     refreshHiddenChips();
     updateCounts(visible);
     document.body.classList.toggle('grow-open', !!(state.plant || state.season || state.lifespan || state.sun || state.space || state.water || state.soil || state.climate));
-    syncTreeOpen();
+    syncFamiliesOpen();
   }
 
   // Category rectangles in one row: a collapsed rectangle is highlighted
@@ -28558,7 +28446,6 @@
     document.querySelectorAll('.water-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.soil-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.climate-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
-    clearTreeLight();
     apply();
     searchInput.focus();
   });
@@ -28659,25 +28546,24 @@
   });
   document.addEventListener('keydown', function(e){ if(e.key==='Escape') closeEntries(); });
 
-  // View switch: All Plants / Plant Families / Family Tree — three looks
-  // at the same entries, same search, same filters.
+  // View switch: All Plants / Plant Families — two looks at the same
+  // entries, same search, same filters.
   var currentView = 'all';
   var VIEW_NOTES = {
     all: 'Every plant in one list, A–Z.',
-    families: 'The same plants, grouped under their family. Families A–Z, plants A–Z inside.',
-    tree: 'The same plants, family by family. Open a family to see its plants.'
+    families: 'The same plants, family by family. Open a family to see its plants.'
   };
   var stageNote = document.getElementById('stageNote');
   function setView(v){
+    if(v!=='families') v = 'all';
     currentView = v;
     document.querySelectorAll('.view-btn').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-view')===v ? 'true':'false'); });
     indexSection.style.display = (v==='all') ? '' : 'none';
     familiesView.hidden = (v!=='families');
-    treeView.hidden = (v!=='tree');
     if(stageNote) stageNote.textContent = VIEW_NOTES[v] || '';
     homeAddress();
     window.scrollTo(0,0);
-    syncTreeOpen();
+    syncFamiliesOpen();
   }
   document.querySelectorAll('.view-btn').forEach(function(b){
     b.addEventListener('click', function(){ setView(b.getAttribute('data-view')); });
@@ -28708,53 +28594,24 @@
   var terpeneBackBtn = document.getElementById('terpeneBackBtn');
   if(terpeneBackBtn) terpeneBackBtn.addEventListener('click', leaveTerpeneGuide);
 
-  // Botanical Families: hovering a plant (or its family root) lights its line back
-  // to the root and dims the rest; moving away restores the full view.
-  // Selecting a plant — click or tap — opens its entry.
-  function clearTreeLight(){
-    treeView.classList.remove('has-lit');
-    families.forEach(function(f){ f.classList.remove('lit'); });
-    branches.forEach(function(b){ b.classList.remove('lit'); });
-  }
-  function lightBranch(b){
-    clearTreeLight();
-    b.classList.add('lit');
-    b.closest('.family').classList.add('lit');
-    treeView.classList.add('has-lit');
-  }
-  function lightFamily(f){
-    clearTreeLight();
-    f.classList.add('lit');
-    Array.prototype.forEach.call(f.querySelectorAll('.branch'), function(b){
-      if(b.style.display!=='none') b.classList.add('lit');
-    });
-    treeView.classList.add('has-lit');
-  }
-  function hoverCapable(){
-    return !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
-  }
+  // Plant Families: tap a family row to open its plants; opening one
+  // family closes the one before it. While a search or filter is on,
+  // every family with a matching plant opens on its own so matches are
+  // never hidden. Tapping a plant opens its entry.
   branches.forEach(function(b){
-    b.addEventListener('mouseenter', function(){ if(hoverCapable()) lightBranch(b); });
-    b.addEventListener('mouseleave', function(){ if(hoverCapable()) clearTreeLight(); });
     b.addEventListener('click', function(){ openEntry(b.getAttribute('data-id')); });
   });
   families.forEach(function(f){
-    var root = f.querySelector('.family-root');
-    if(!root) return;
-    root.addEventListener('mouseenter', function(){ if(hoverCapable()) lightFamily(f); });
-    root.addEventListener('mouseleave', function(){ if(hoverCapable()) clearTreeLight(); });
-    root.addEventListener('click', function(){ toggleFamily(f); });
-    root.addEventListener('keydown', function(e){
+    var head = f.querySelector('.family-head');
+    if(!head) return;
+    head.addEventListener('click', function(){ toggleFamily(f); });
+    head.addEventListener('keydown', function(e){
       if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleFamily(f); }
     });
   });
-  document.getElementById('treeReset').addEventListener('click', function(){ clearTreeLight(); families.forEach(function(f){ setFamilyOpen(f,false); }); });
+  var familiesReset = document.getElementById('familiesReset');
+  if(familiesReset) familiesReset.addEventListener('click', function(){ families.forEach(function(f){ setFamilyOpen(f,false); }); });
 
-  // Family Tree: families start closed, showing the family name, its
-  // Latin name, and how many plants it holds. Tapping a family opens
-  // it along one clean spine line; opening a family closes the one
-  // before it. While a search or filter is on, every family with a
-  // matching plant opens on its own so matches are never hidden.
   function visibleBranches(f){
     var n = 0;
     Array.prototype.forEach.call(f.querySelectorAll('.branch'), function(b){ if(b.style.display!=='none') n++; });
@@ -28762,15 +28619,15 @@
   }
   function setFamilyOpen(f, open){
     f.classList.toggle('open', !!open);
-    var root = f.querySelector('.family-root');
-    if(root) root.setAttribute('aria-expanded', open ? 'true' : 'false');
+    var head = f.querySelector('.family-head');
+    if(head) head.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
   function filtersActive(){
     var shown = 0;
     branches.forEach(function(b){ if(b.style.display!=='none') shown++; });
     return shown < branches.length;
   }
-  function syncTreeOpen(){
+  function syncFamiliesOpen(){
     var filtering = filtersActive();
     families.forEach(function(f){
       var n = visibleBranches(f);
@@ -28785,14 +28642,13 @@
       families.forEach(function(x){ if(x!==f) setFamilyOpen(x,false); });
     }
     setFamilyOpen(f, willOpen);
-    if(!willOpen) clearTreeLight();
   }
   families.forEach(function(f){
-    var root = f.querySelector('.family-root');
-    if(!root) return;
-    root.setAttribute('role','button');
-    root.setAttribute('tabindex','0');
-    root.setAttribute('aria-expanded','false');
+    var head = f.querySelector('.family-head');
+    if(!head) return;
+    head.setAttribute('role','button');
+    head.setAttribute('tabindex','0');
+    head.setAttribute('aria-expanded','false');
     var meta = document.createElement('span');
     meta.className = 'fam-meta';
     var count = document.createElement('span');
@@ -28803,9 +28659,9 @@
     chev.textContent = '\u25BE';
     meta.appendChild(count);
     meta.appendChild(chev);
-    root.appendChild(meta);
+    head.appendChild(meta);
   });
-  syncTreeOpen();
+  syncFamiliesOpen();
 
   // Sliding filter panel: opens over the grid, closes back to the
   // exact scroll position the reader left.
