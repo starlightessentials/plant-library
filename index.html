@@ -25466,8 +25466,10 @@
   // leaves the library at the index as usual.
   (function(){
     var id = null;
-    try{ id = new URLSearchParams(window.location.search).get('plant'); }catch(e){}
-    if(id){
+    var guide = null;
+    try{ var params = new URLSearchParams(window.location.search); id = params.get('plant'); guide = params.get('guide'); }catch(e){}
+    if(guide && guide.trim().toLowerCase() === 'terpenes'){ showTerpeneGuide(); }
+    else if(id){
       id = id.trim().toLowerCase();
       if(document.getElementById('entry-' + id)) openEntry(id);
     }
