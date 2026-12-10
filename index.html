@@ -637,26 +637,24 @@
 <section class="doorway" aria-label="Culinary">
         <h2>Culinary</h2>
         <p class="dw-sub">Plants we eat and flavor with.</p>
-        <div class="dw-grid">
-          <a class="dw-card" href="?plant=tomato">
-            <figure class="dw-photo"><img src="img/img-051.jpg" alt="Tomato" loading="lazy"><figcaption class="photo-credit">Photo: 4028mdk09, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
-            <h3>Tomato</h3>
-            <p class="dw-latin">Solanum lycopersicum</p>
-            <p class="dw-line">A tender fruit eaten as a vegetable — kin to peppers, potatoes, and eggplants.</p>
-          </a>
-          <a class="dw-card" href="?plant=onion">
-            <figure class="dw-photo"><img src="img/img-147.jpg" alt="Onion" loading="lazy"><figcaption class="photo-credit">Photo: JLPC, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
-            <h3>Onion</h3>
-            <p class="dw-latin">Allium cepa</p>
-            <p class="dw-line">A base flavor in nearly every cuisine on earth, grown for more than 5,000 years.</p>
-          </a>
-          <a class="dw-card" href="?plant=avocado">
-            <figure class="dw-photo"><img src="img/img-233.jpg" alt="Avocado" loading="lazy"><figcaption class="photo-credit">Photo: B.navez, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
-            <h3>Avocado</h3>
-            <p class="dw-latin">Persea americana</p>
-            <p class="dw-line">A rich, creamy fruit from a frost-tender evergreen tree, eaten fresh.</p>
-          </a>
-        </div>
+        <div class="dw-grid" id="culinary-dw"></div>
+        <script>
+        (function(){
+          var trios={
+            winter:[["lemon","Lemon","Citrus × limon","img/img-237.jpg","Photo: Bj.schoenmakers, CC0, via Wikimedia Commons","A bright citrus fruit rich in vitamin C, used fresh for its juice and zest."],["ginger","Ginger","Zingiber officinale","img/img-020.jpg","Photo: ritirene, CC BY 4.0, via Wikimedia Commons","A warming rhizome used fresh or dried in food and tea."],["turmeric","Turmeric","Curcuma longa","img/img-313.jpg","Photo: Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons","A golden rhizome used to color and flavor food, long used in traditional remedies."]],
+            spring:[["strawberry","Strawberry","Fragaria × ananassa","img/img-085.jpg","Photo: Kolforn, CC BY-SA 4.0, via Wikimedia Commons","A sweet spring fruit, eaten fresh or made into jam."],["asparagus","Asparagus","Asparagus officinalis","img/img-263.jpg","Photo: C T Johansson, CC BY-SA 3.0, via Wikimedia Commons","Tender spring spears, one of the first vegetables of the season."],["carrot","Carrot","Daucus carota","img/img-008.jpg","Photo: woodleywonderworks, CC BY 2.0, via Wikimedia Commons","A sweet orange root, eaten raw or cooked."]],
+            summer:[["tomato","Tomato","Solanum lycopersicum","img/img-051.jpg","Photo: 4028mdk09, CC BY-SA 3.0, via Wikimedia Commons","A tender fruit eaten as a vegetable — kin to peppers, potatoes, and eggplants."],["basil","Basil","Ocimum basilicum","img/img-143.jpg","Photo: Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons","A fragrant summer herb, the heart of pesto and fresh tomato dishes."],["cucumber","Cucumber","Cucumis sativus","img/img-078.jpg","Photo: Stephen Ausmus, USDA Agricultural Research Service, public domain, via Wikimedia Commons","A cool, crisp summer fruit eaten fresh in salads."]],
+            autumn:[["pumpkin","Pumpkin","Cucurbita pepo","img/img-038.jpg","Photo: George Chernilevsky, Public domain, via Wikimedia Commons","A large autumn squash, roasted, baked, or made into pie."],["apple","Apple","Malus domestica","img/img-002.jpg","Photo: W.carter, CC0, via Wikimedia Commons","A crisp autumn fruit, eaten fresh or baked."],["cinnamon","Cinnamon","Cinnamomum verum","img/img-199.jpg","Photo: Bärbel Miemietz, CC BY-SA 4.0, via Wikimedia Commons","A warm spice from tree bark, used in baking and drinks."]]
+          };
+          var m=new Date().getMonth();
+          var season=(m>=2&&m<=4)?"spring":(m>=5&&m<=7)?"summer":(m>=8&&m<=10)?"autumn":"winter";
+          var html="";
+          trios[season].forEach(function(p){
+            html+='<a class="dw-card" href="?plant='+p[0]+'"><figure class="dw-photo"><img src="'+p[3]+'" alt="'+p[1]+'" loading="lazy"><figcaption class="photo-credit">'+p[4]+'</figcaption></figure><h3>'+p[1]+'</h3><p class="dw-latin">'+p[2]+'</p><p class="dw-line">'+p[5]+'</p></a>';
+          });
+          document.getElementById("culinary-dw").innerHTML=html;
+        })();
+        </script>
       </section>
    
 <section class="doorway" aria-label="Medicinal">
