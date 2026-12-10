@@ -663,26 +663,24 @@
 <section class="doorway" aria-label="Medicinal">
         <h2><button class="dw-head" type="button" data-door-class="medicinal">Medicinal</button></h2>
         <p class="dw-sub">For the body, inside and out.</p>
-        <div class="dw-grid">
-          <a class="dw-card" href="?plant=aloe-vera">
-            <figure class="dw-photo"><img src="img/img-075.jpg" alt="Aloe Vera" loading="lazy"><figcaption class="photo-credit">Photo: Cephas, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-            <h3>Aloe Vera</h3>
-            <p class="dw-latin">Aloe vera</p>
-            <p class="dw-line">A desert succulent with thick, fleshy leaves full of clear gel.</p>
-          </a>
-          <a class="dw-card" href="?plant=calendula">
-            <figure class="dw-photo"><img src="img/img-007.jpg" alt="Calendula" loading="lazy"><figcaption class="photo-credit">Photo: Ermell, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
-            <h3>Calendula</h3>
-            <p class="dw-latin">Calendula officinalis</p>
-            <p class="dw-line">The classic salve flower — its infused oil is the heart of many herbal salves.</p>
-          </a>
-          <a class="dw-card" href="?plant=chamomile">
-            <figure class="dw-photo"><img src="img/img-063.jpg" alt="Chamomile" loading="lazy"><figcaption class="photo-credit">Photo: Rob Hille, Public domain, via Wikimedia Commons</figcaption></figure>
-            <h3>Chamomile</h3>
-            <p class="dw-latin">Matricaria chamomilla</p>
-            <p class="dw-line">Small daisy-like flowers with apple-scented centers, dried for tea.</p>
-          </a>
-        </div>
+        <div class="dw-grid" id="medicinal-dw"></div>
+        <script>
+        (function(){
+          var trios={
+            winter:[["elderberry","Elderberry","Sambucus nigra","img/img-104.jpg","Photo: Taubenflieger68, CC BY-SA 4.0, via Wikimedia Commons","Dark berries made into syrups and teas, long used through the cold season."],["ginger","Ginger","Zingiber officinale","img/img-020.jpg","Photo: ritirene, CC BY 4.0, via Wikimedia Commons","A warming rhizome used fresh or dried in food and tea."],["turmeric","Turmeric","Curcuma longa","img/img-313.jpg","Photo: Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons","A golden rhizome used to color and flavor food, long used in traditional remedies."]],
+            spring:[["nettle","Nettle","Urtica dioica","img/img-030.jpg","Photo: Dominicus Johannes Bergsma, CC BY-SA 4.0, via Wikimedia Commons","A stinging green gathered in spring, cooked or dried for tea."],["dandelion","Dandelion","Taraxacum officinale","img/img-016.jpg","Photo: Dominicus Johannes Bergsma, CC BY-SA 3.0, via Wikimedia Commons","A common spring flower whose leaves and roots are used in food and tea."],["violet","Violet","Viola spp.","img/img-052.jpg","Photo: Uoaei1, CC BY-SA 4.0, via Wikimedia Commons","Small spring flowers used fresh in salads and syrups."]],
+            summer:[["lavender","Lavender","Lavandula angustifolia","img/img-068.jpg","Photo: Валерія Матвєєва, CC0, via Wikimedia Commons","Fragrant purple flowers used in sachets, teas, and skin care."],["peppermint","Peppermint","Mentha × piperita","img/img-071.jpg","Photo: Kızıl, CC BY-SA 4.0, via Wikimedia Commons","A cooling mint used in teas and balms."],["calendula","Calendula","Calendula officinalis","img/img-007.jpg","Photo: Ermell, CC BY-SA 4.0, via Wikimedia Commons","The classic salve flower — its infused oil is the heart of many herbal salves."]],
+            autumn:[["echinacea","Echinacea","Echinacea purpurea","img/img-017.jpg","Photo: Diego Delso, CC BY-SA 3.0, via Wikimedia Commons","A purple coneflower long used in teas and tinctures."],["ashwagandha","Ashwagandha","Withania somnifera","img/img-248.jpg","Photo: Agnieszka Kwiecień, Nova, CC BY-SA 4.0, via Wikimedia Commons","A root long used in Ayurvedic tradition, taken as a powder or tea."],["chamomile","Chamomile","Matricaria chamomilla","img/img-063.jpg","Photo: Rob Hille, Public domain, via Wikimedia Commons","Small daisy-like flowers with apple-scented centers, dried for tea."]]
+          };
+          var m=new Date().getMonth();
+          var season=(m>=2&&m<=4)?"spring":(m>=5&&m<=7)?"summer":(m>=8&&m<=10)?"autumn":"winter";
+          var html="";
+          trios[season].forEach(function(p){
+            html+='<a class="dw-card" href="?plant='+p[0]+'"><figure class="dw-photo"><img src="'+p[3]+'" alt="'+p[1]+'" loading="lazy"><figcaption class="photo-credit">'+p[4]+'</figcaption></figure><h3>'+p[1]+'</h3><p class="dw-latin">'+p[2]+'</p><p class="dw-line">'+p[5]+'</p></a>';
+          });
+          document.getElementById("medicinal-dw").innerHTML=html;
+        })();
+        </script>
       </section>
       
 
