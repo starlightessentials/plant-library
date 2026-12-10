@@ -584,7 +584,7 @@
 <header class="band">
   <div class="band-inner">
     <h1>The Botanical Library</h1>
-    <p class="band-sub">267 plants — what they do, how they grow, what to watch for.</p>
+    <p class="band-sub">What they do, how they grow, what to watch for.</p>
   </div>
 </header>
 
@@ -818,7 +818,7 @@
         </div>
       </aside>
 
-      <p class="count-line" id="countLine" aria-live="polite">267 entries</p>
+      <p class="count-line" id="countLine" aria-live="polite"></p>
       <p class="stage-note" id="stageNote">Every plant in one list, A–Z.</p>
     </section>
 
@@ -40983,7 +40983,7 @@
     }
     empty.classList.toggle('show', visible===0 && !state.season);
     familiesEmpty.classList.toggle('show', visible===0);
-    countLine.textContent = visible===1 ? '1 entry' : visible + ' entries';
+    countLine.textContent = (visible===cards.length) ? '' : (visible===1 ? '1 entry' : visible + ' entries');
     refreshPicked();
     refreshHealthBlock();
     refreshHiddenChips();
