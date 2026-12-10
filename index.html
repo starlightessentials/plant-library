@@ -540,6 +540,9 @@
   .doorway{margin-top:38px}
   .doorway-label{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#766f80;margin:0 0 6px}
   .doorway h2{font-size:26px;margin:0 0 16px}
+  .dw-head{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:left}
+  .dw-head::after{content:" ›";color:#766f80}
+  .dw-head:hover,.dw-head:focus-visible{text-decoration:underline;text-underline-offset:4px}
   .dw-sub{font-size:15px;color:#4a4232;margin:-6px 0 14px}
       .dw-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   .dw-card{display:flex;flex-direction:column;gap:8px;background:#F2EBDC;border-radius:12px;padding:18px 16px 16px;text-decoration:none;color:#111}
@@ -610,7 +613,7 @@
     <div id="homeDiscovery">
 
       <section class="doorway" aria-label="Ornamental">
-        <h2>Ornamental</h2>
+        <h2><button class="dw-head" type="button" data-door-class="ornamental">Ornamental</button></h2>
         <p class="dw-sub">Plants we keep for their beauty.</p>
         <div class="dw-grid">
           <a class="dw-card" href="?plant=pothos">
@@ -635,7 +638,7 @@
       </section>
    
 <section class="doorway" aria-label="Culinary">
-        <h2>Culinary</h2>
+        <h2><button class="dw-head" type="button" data-door-class="culinary">Culinary</button></h2>
         <p class="dw-sub">Plants we eat and flavor with.</p>
         <div class="dw-grid" id="culinary-dw"></div>
         <script>
@@ -658,7 +661,7 @@
       </section>
    
 <section class="doorway" aria-label="Medicinal">
-        <h2>Medicinal</h2>
+        <h2><button class="dw-head" type="button" data-door-class="medicinal">Medicinal</button></h2>
         <p class="dw-sub">For the body, inside and out.</p>
         <div class="dw-grid">
           <a class="dw-card" href="?plant=aloe-vera">
@@ -41760,6 +41763,15 @@
     pressView('all');
     var t = document.getElementById('browseAll');
     if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
+  });
+  document.querySelectorAll('.dw-head').forEach(function(h){
+    h.addEventListener('click', function(){
+      pressView('all');
+      var chip = document.querySelector('.class-chip[data-class="' + h.getAttribute('data-door-class') + '"]');
+      if(chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
+      var t = document.getElementById('browseAll');
+      if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
+    });
   });
   var famBtn = document.getElementById('browseFamiliesBtn');
   if(famBtn) famBtn.addEventListener('click', function(){
