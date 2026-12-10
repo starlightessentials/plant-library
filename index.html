@@ -386,13 +386,16 @@
   .terpene-line{margin:12px 0 0;font-size:15px}
   .shop-link{margin:12px 0 0;font-size:15px}
   /* Terpene Guide card on the library home, under the plant index */
-  .terpene-home-card{margin-top:22px;background:#F2EBDC;border-radius:12px;padding:24px 22px;display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap;cursor:pointer}
+  .terpene-home-card{margin-top:22px;background:#F2EBDC;border-radius:14px;padding:0;display:flex;align-items:stretch;gap:0;overflow:hidden;cursor:pointer}
   .terpene-home-card:hover{background:#eee3cb}
   .terpene-home-card:focus-visible{outline:3px solid #44506A;outline-offset:2px}
-  .terpene-home-card .thc-text{flex:1 1 300px;min-width:0}
-  .terpene-home-card h3{font-size:24px;margin-bottom:4px}
+  .terpene-home-card .thc-photo{flex:0 0 34%;min-height:150px}
+  .terpene-home-card .thc-photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .terpene-home-card .thc-text{flex:1 1 auto;min-width:0;padding:22px 22px 22px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+  .terpene-home-card h3{font-size:26px;margin:0}
   .terpene-home-card p{margin:0;font-size:15px;line-height:1.55}
-  .thc-btn{flex:none;background:#44506A;color:#fff;font-size:14px;font-weight:600;border-radius:999px;padding:10px 20px}
+  .thc-btn{align-self:flex-start;background:#44506A;color:#fff;font-size:14px;font-weight:600;border-radius:999px;padding:10px 20px}
+  @media (max-width:560px){.terpene-home-card{flex-direction:column}.terpene-home-card .thc-photo{flex:none;height:170px}}
   /* Terpene Guide view */
   #terpeneView{padding:28px 0 40px}
   #terpeneView[hidden]{display:none}
@@ -2636,11 +2639,12 @@
       <div class="empty" id="emptyState"><p style="margin:0">No entries match. Clear the search or filters to see the full library.</p></div>
 
       <article class="terpene-home-card" id="terpeneHomeCard" tabindex="0" role="button" aria-label="Open the Terpene Guide">
+        <div class="thc-photo"><img src="img/img-068.jpg" alt="Lavender in bloom"></div>
         <div class="thc-text">
           <h3>Terpene Guide</h3>
           <p>The scent compounds behind the plants — 18 terpenes grouped by scent family, each with its own page.</p>
+          <span class="thc-btn">Open the guide</span>
         </div>
-        <span class="thc-btn">Open the guide</span>
       </article>
     </section>
 
