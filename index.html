@@ -42499,7 +42499,6 @@
 <script>
 /* Collapsible entry sections (2026-12-10): Safety stays open, the rest start closed. */
 (function(){
-  var SUB={"Safety":"What to watch for","Cultivars":"Kinds of this plant","How it acts in your body":"How your body responds","What studies tested":"What science has checked"};
   function foldSection(sec, open){
     var h=sec.querySelector("h3,h4"); if(!h) return;
     var d=document.createElement("details"); d.className="fold"; if(open) d.open=true;
@@ -42507,7 +42506,6 @@
     var name=h.textContent.trim();
     h.parentNode.insertBefore(d,h);
     s.appendChild(h);
-    if(SUB[name]){ var sub=document.createElement("span"); sub.className="fold-sub"; sub.textContent=SUB[name]; s.appendChild(sub); }
     d.appendChild(s);
     var n=d.nextSibling;
     while(n){ var next=n.nextSibling; d.appendChild(n); n=next; }
@@ -42525,7 +42523,6 @@
     var s=document.createElement("summary");
     h.parentNode.insertBefore(d,h);
     s.appendChild(h);
-    var sub=document.createElement("span"); sub.className="fold-sub"; sub.textContent=SUB[t]; s.appendChild(sub);
     d.appendChild(s);
     var n=d.nextSibling;
     while(n&&!(n.nodeType===1&&n.classList&&n.classList.contains("part-head"))){ var next=n.nextSibling; d.appendChild(n); n=next; }
