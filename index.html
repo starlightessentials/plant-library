@@ -592,6 +592,52 @@
   .moment-card{transition:opacity .6s ease}
   .moment-card.moment-fade{opacity:0}
   .moment-latin{font-style:italic;color:#cfc6b4;margin:0 0 6px}
+
+  /* ===== Regions + hidden A-Z list (2026-12-10) =====
+     The plant list stays hidden until the visitor opens it with the
+     "All plants A to Z" button, a doorway, a region, a search, or a
+     filter. body.list-open is the one switch. */
+  body:not(.list-open) .index{display:none!important}
+  body:not(.list-open) #familiesView{display:none!important}
+  body:not(.list-open) .view-switch{display:none!important}
+  body:not(.list-open) #countLine{display:none!important}
+  body:not(.list-open) #stageNote{display:none!important}
+  body:not(.list-open) #clearAll{display:none!important}
+  body:not(.list-open) .controls{padding-top:0}
+  .az-btn{border:1.5px solid #44506A;background:#F2EBDC;color:#44506A;border-radius:10px;padding:11px 22px;font-weight:600;font-size:15.5px;min-height:48px;white-space:nowrap}
+  .az-btn:hover{background:#44506A;color:#fff}
+  .az-btn[aria-expanded="true"]{background:#44506A;color:#fff}
+  .az-btn:focus-visible{outline:3px solid #44506A;outline-offset:2px}
+  .regions{margin-top:42px}
+  .regions h2{font-size:26px;margin:0 0 8px}
+  .regions-sub{margin:0 0 18px;font-size:15.5px;line-height:1.55;color:#3d3a33}
+  .region-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+  .region-card{display:flex;flex-direction:column;text-align:left;border:1.5px solid #d8d0bd;background:#fffdf7;border-radius:12px;padding:0;overflow:hidden;cursor:pointer;color:#111;font-family:inherit}
+  .region-card:hover{border-color:#44506A}
+  .region-card:focus-visible{outline:3px solid #44506A;outline-offset:2px}
+  .region-card .rc-photo{margin:0}
+  .region-card .rc-photo img{display:block;width:100%;height:92px;object-fit:cover}
+  .region-card .rc-photo .photo-credit{padding:4px 8px;font-size:10.5px}
+  .region-card .rc-text{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px}
+  .region-card .rc-name{font-family:"Playfair Display",Georgia,serif;font-size:17px;font-weight:600;line-height:1.25}
+  .region-card .rc-line{font-size:13px;line-height:1.45;color:#55534c}
+  .region-card .rc-count{font-size:13px;font-weight:700;color:#44506A;margin-top:2px}
+  .region-banner{margin:16px 0 4px;background:#F2EBDC;border-radius:12px;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px}
+  .region-banner[hidden]{display:none}
+  .region-banner .rb-text{margin:0;font-size:16px;flex:1 1 220px}
+  .region-banner .rb-actions{display:flex;flex-wrap:wrap;gap:10px}
+  .rb-btn{border:1.5px solid #44506A;background:#fffdf7;color:#44506A;border-radius:10px;padding:10px 16px;font-weight:600;font-size:14.5px;min-height:46px}
+  .rb-btn:hover{background:#44506A;color:#fff}
+  .rb-btn:focus-visible{outline:3px solid #44506A;outline-offset:2px}
+  @media (max-width:820px){ .region-grid{grid-template-columns:repeat(3,1fr)} }
+  @media (max-width:560px){
+    .region-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+    .region-card .rc-photo img{height:80px}
+    .regions h2{font-size:23px}
+    .az-btn{width:100%}
+    .region-banner .rb-actions{width:100%}
+    .rb-btn{flex:1 1 auto}
+  }
 </style>
 </head>
 <body>
@@ -616,7 +662,7 @@
     <div class="home-search-slot" id="homeSearchSlot"></div>
     <div class="home-browse">
       <h2>Browse the library</h2>
-      <button class="home-browse-btn" type="button" id="browseAllBtn">All plants, A–Z</button>
+      <button class="home-browse-btn" type="button" id="browseAllBtn">All plants A to Z</button>
       <button class="home-browse-btn" type="button" id="browseFamiliesBtn">Plant Families</button>
     </div>
     <div id="homeDiscovery">
@@ -708,10 +754,61 @@
         </a>
       </section>
 
-      <a class="home-terpene" href="?guide=terpenes">
-        <h2>The Terpene Guide</h2>
-        <p>The scents plants make, and what they do — 18 terpenes, told plainly.</p>
-      </a>
+<article class="terpene-home-card" id="terpeneHomeCard" tabindex="0" role="button" aria-label="Open the Terpene Guide">
+        <div class="thc-photo"><img src="img/img-068.jpg" alt="Lavender in bloom"></div>
+        <div class="thc-text">
+          <h3>Terpene Guide</h3>
+          <p>The scent compounds behind the plants — 18 terpenes grouped by scent family, each with its own page.</p>
+          <span class="thc-btn">Open the guide</span>
+        </div>
+      </article>
+
+      <section class="regions" aria-label="Plants by region">
+        <h2>Plants by region</h2>
+        <p class="regions-sub">Every plant comes from somewhere. Pick a region to see the plants that come from there.</p>
+        <div class="region-grid">
+        <button class="region-card" type="button" data-region="mediterranean" aria-label="Show plants from the Mediterranean — 39 plants">
+          <figure class="rc-photo"><img src="img/img-167.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Jules Verne Times Two, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Mediterranean</span><span class="rc-line">Olives, herbs, and citrus sun.</span><span class="rc-count" data-region-count="mediterranean">39 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="europe" aria-label="Show plants from Europe — 52 plants">
+          <figure class="rc-photo"><img src="img/img-063.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Rob Hille, Public domain, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Europe</span><span class="rc-line">Woodland herbs and garden flowers.</span><span class="rc-count" data-region-count="europe">52 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="middle-east-central-asia" aria-label="Show plants from the Middle East and Central Asia — 27 plants">
+          <figure class="rc-photo"><img src="img/img-169.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: T137, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Middle East &amp; Central Asia</span><span class="rc-line">Wheat, figs, and ancient orchards.</span><span class="rc-count" data-region-count="middle-east-central-asia">27 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="south-asia" aria-label="Show plants from South Asia — 18 plants">
+          <figure class="rc-photo"><img src="img/img-313.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Forest and Kim Starr, CC BY 3.0 US, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">South Asia</span><span class="rc-line">Turmeric, mango, and curry leaf.</span><span class="rc-count" data-region-count="south-asia">18 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="east-asia" aria-label="Show plants from East Asia — 25 plants">
+          <figure class="rc-photo"><img src="img/img-217.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Debbie Buyaki, CC BY-SA 4.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">East Asia</span><span class="rc-line">Tea, citrus, and garden trees.</span><span class="rc-count" data-region-count="east-asia">25 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="southeast-asia" aria-label="Show plants from Southeast Asia — 13 plants">
+          <figure class="rc-photo"><img src="img/img-004.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Forest and Kim Starr, CC BY 3.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Southeast Asia</span><span class="rc-line">Bananas, cloves, and lemongrass.</span><span class="rc-count" data-region-count="southeast-asia">13 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="africa" aria-label="Show plants from Africa — 19 plants">
+          <figure class="rc-photo"><img src="img/img-387.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Marco Schmidt, CC BY-SA 2.5, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Africa</span><span class="rc-line">Shea, coffee, and okra.</span><span class="rc-count" data-region-count="africa">19 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="north-america" aria-label="Show plants from North America — 43 plants">
+          <figure class="rc-photo"><img src="img/img-017.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: Diego Delso, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">North America</span><span class="rc-line">Coneflowers, pecans, and pawpaws.</span><span class="rc-count" data-region-count="north-america">43 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="tropical-americas" aria-label="Show plants from the Tropical Americas — 35 plants">
+          <figure class="rc-photo"><img src="img/img-234.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: sarahemcc, CC BY 2.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Tropical Americas</span><span class="rc-line">Cacao, pineapple, and papaya.</span><span class="rc-count" data-region-count="tropical-americas">35 plants</span></span>
+        </button>
+        <button class="region-card" type="button" data-region="australia-pacific" aria-label="Show plants from Australia and the Pacific — 6 plants">
+          <figure class="rc-photo"><img src="img/img-270.jpg" alt="" loading="lazy"><figcaption class="photo-credit">Photo: H. Zell, CC BY-SA 3.0, via Wikimedia Commons</figcaption></figure>
+          <span class="rc-text"><span class="rc-name">Australia &amp; Pacific</span><span class="rc-line">Eucalyptus, breadfruit, and kava.</span><span class="rc-count" data-region-count="australia-pacific">6 plants</span></span>
+        </button>
+        </div>
+      </section>
     </div>
   </section>
 
@@ -726,6 +823,7 @@
           <span class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search the library</span>
           <input id="searchInput" type="search" placeholder="Search by name — try okra, roselle, yarrow, sweet potato…" autocomplete="off">
         </label>
+        <button class="az-btn" id="azToggleBtn" type="button" aria-expanded="false">All plants A to Z</button>
         <button class="filters-btn" id="filtersBtn" type="button" aria-haspopup="dialog" aria-controls="filterPanel">Filters <span class="count" id="filterCount" hidden>0</span></button>
         <button class="clear-btn" id="clearAll" type="button">Show all</button>
       </div>
@@ -750,6 +848,10 @@
           <section class="panel-section" aria-label="Plant kind">
             <h3 class="panel-label">Plant kind</h3>
             <div class="chips"><button class="chip kind-chip" type="button" data-kind="succulents" aria-pressed="false">Succulents</button><button class="chip kind-chip" type="button" data-kind="cactus" aria-pressed="false">Cactus</button><button class="chip kind-chip" type="button" data-kind="air-plants" aria-pressed="false">Air plants</button></div>
+          </section>
+          <section class="panel-section" aria-label="Region">
+            <h3 class="panel-label">Region</h3>
+            <div class="chips"><button class="chip region-chip" type="button" data-region="mediterranean" aria-pressed="false">Mediterranean</button><button class="chip region-chip" type="button" data-region="europe" aria-pressed="false">Europe</button><button class="chip region-chip" type="button" data-region="middle-east-central-asia" aria-pressed="false">Middle East &amp; Central Asia</button><button class="chip region-chip" type="button" data-region="south-asia" aria-pressed="false">South Asia</button><button class="chip region-chip" type="button" data-region="east-asia" aria-pressed="false">East Asia</button><button class="chip region-chip" type="button" data-region="southeast-asia" aria-pressed="false">Southeast Asia</button><button class="chip region-chip" type="button" data-region="africa" aria-pressed="false">Africa</button><button class="chip region-chip" type="button" data-region="north-america" aria-pressed="false">North America</button><button class="chip region-chip" type="button" data-region="tropical-americas" aria-pressed="false">Tropical Americas</button><button class="chip region-chip" type="button" data-region="australia-pacific" aria-pressed="false">Australia &amp; Pacific</button></div>
           </section>
 
 
@@ -821,6 +923,13 @@
 
       <p class="count-line" id="countLine" aria-live="polite"></p>
       <p class="stage-note" id="stageNote">Every plant in one list, A–Z.</p>
+      <div class="region-banner" id="regionBanner" hidden>
+        <p class="rb-text"><strong id="regionBannerName"></strong> <span id="regionBannerCount"></span></p>
+        <div class="rb-actions">
+          <button class="rb-btn" id="regionClearBtn" type="button">All plants A to Z</button>
+          <button class="rb-btn" id="regionHomeBtn" type="button">Library home</button>
+        </div>
+      </div>
     </section>
 
     <section class="index" aria-label="Library index">
@@ -2722,14 +2831,6 @@
       </div>
       <div class="empty" id="emptyState"><p style="margin:0">No entries match. Clear the search or filters to see the full library.</p></div>
 
-      <article class="terpene-home-card" id="terpeneHomeCard" tabindex="0" role="button" aria-label="Open the Terpene Guide">
-        <div class="thc-photo"><img src="img/img-068.jpg" alt="Lavender in bloom"></div>
-        <div class="thc-text">
-          <h3>Terpene Guide</h3>
-          <p>The scent compounds behind the plants — 18 terpenes grouped by scent family, each with its own page.</p>
-          <span class="thc-btn">Open the guide</span>
-        </div>
-      </article>
     </section>
 
     <section class="families-view" id="familiesView" hidden aria-label="Plant Families">
@@ -41922,7 +42023,7 @@
   var empty = document.getElementById('emptyState');
   var countLine = document.getElementById('countLine');
   var searchInput = document.getElementById('searchInput');
-  var state = { q:'', benefit:'', bsys:'', other:'', cls:'', kind:'', usedas:'', season:'', plant:'', lifespan:'', sun:'', space:'', water:'', soil:'', climate:'' };
+  var state = { q:'', benefit:'', bsys:'', other:'', cls:'', kind:'', region:'', usedas:'', season:'', plant:'', lifespan:'', sun:'', space:'', water:'', soil:'', climate:'' };
   // Evidence-label key: rendered once here at the top of every entry's
   // Health Benefits tab (wording approved 2026-12-04).
   (function(){
@@ -42113,6 +42214,31 @@
     var k = KIND_MAP[el.getAttribute('data-id')];
     if(k) el.setAttribute('data-kind', k);
   });
+  // Region of origin (2026-12-10): every plant has exactly one home
+  // region. The map sets data-region on cards and family branches,
+  // and the region cards and filter chips read from the same map.
+  var REGION_LABELS = {
+    'mediterranean': 'the Mediterranean', 'europe': 'Europe',
+    'middle-east-central-asia': 'the Middle East and Central Asia',
+    'south-asia': 'South Asia', 'east-asia': 'East Asia',
+    'southeast-asia': 'Southeast Asia', 'africa': 'Africa',
+    'north-america': 'North America', 'tropical-americas': 'the Tropical Americas',
+    'australia-pacific': 'Australia and the Pacific'
+  };
+  var REGION_BY_ID = {"acerola":"tropical-americas","achote":"tropical-americas","aconite":"europe","african-violet":"africa","agave":"north-america","agrimony":"europe","alfalfa":"middle-east-central-asia","allegheny-chinquapin":"north-america","allspice":"tropical-americas","almond":"middle-east-central-asia","alocasia":"southeast-asia","aloe-vera":"middle-east-central-asia","candelabra-aloe":"africa","cape-aloe":"africa","amaranth":"north-america","amaryllis":"tropical-americas","amla":"south-asia","angelica":"europe","anise":"mediterranean","anthurium":"tropical-americas","apple":"middle-east-central-asia","apricot":"east-asia","arabian-jasmine":"south-asia","argan":"africa","arnica":"europe","arrowhead":"tropical-americas","artichoke":"mediterranean","arugula":"mediterranean","asafoetida":"middle-east-central-asia","ashwagandha":"south-asia","asparagus":"mediterranean","aspen":"north-america","aster":"north-america","astilbe":"east-asia","avocado":"north-america","azalea":"east-asia","bamboo":"east-asia","banana":"southeast-asia","barley":"middle-east-central-asia","basil":"south-asia","bay-laurel":"mediterranean","beets":"mediterranean","betel":"southeast-asia","birch":"europe","bitter-melon":"south-asia","black-currant":"europe","black-pepper":"south-asia","black-seed":"middle-east-central-asia","blackberry":"europe","blackberry-lily":"east-asia","bleeding-heart":"east-asia","bloodroot":"north-america","blueberry":"north-america","borage":"mediterranean","bottle-gourd":"africa","breadfruit":"australia-pacific","broccoli":"mediterranean","bromeliad":"tropical-americas","brussels-sprouts":"europe","buckwheat":"east-asia","burdock":"europe","cabbage":"mediterranean","cacao":"tropical-americas","calathea":"tropical-americas","calendula":"mediterranean","california-bay-laurel":"north-america","california-poppy":"north-america","camphor-tree":"east-asia","candelilla":"north-america","cannabis":"middle-east-central-asia","cantaloupe":"middle-east-central-asia","cardamom":"south-asia","carrot":"middle-east-central-asia","cashew":"tropical-americas","cassava":"tropical-americas","castor":"africa","cauliflower":"mediterranean","cedarwood":"mediterranean","celeriac":"mediterranean","celery":"mediterranean","chamomile":"europe","chayote":"north-america","cherimoya":"tropical-americas","cherry":"middle-east-central-asia","chestnut":"mediterranean","chickpea":"middle-east-central-asia","chickweed":"europe","chicory":"mediterranean","chives":"europe","cilantro":"mediterranean","cinnamon":"south-asia","cleavers":"europe","clove":"southeast-asia","clover":"europe","cochlospermum":"tropical-americas","coconut":"southeast-asia","coffee":"africa","collards":"mediterranean","comfrey":"europe","common-lilac":"europe","common-rue":"mediterranean","corn":"north-america","cranberry":"north-america","cucumber":"south-asia","culinary-sumac":"mediterranean","cumin":"middle-east-central-asia","curly-dock":"europe","curry-leaf":"south-asia","dahlia":"north-america","damiana":"north-america","dandelion":"europe","date-palm":"middle-east-central-asia","dendrobium":"southeast-asia","dill":"mediterranean","dragon-fruit":"tropical-americas","durian":"southeast-asia","echinacea":"north-america","eggplant":"south-asia","einkorn":"middle-east-central-asia","elderberry":"europe","elecampane":"europe","endive":"mediterranean","english-oak":"europe","epazote":"north-america","eucalyptus":"australia-pacific","european-ash":"europe","european-beech":"europe","evening-primrose":"north-america","everlasting":"australia-pacific","fennel":"mediterranean","fenugreek":"mediterranean","fiddle-leaf-fig":"africa","fig":"middle-east-central-asia","fingerroot":"southeast-asia","flax":"middle-east-central-asia","gardenia":"east-asia","garlic":"middle-east-central-asia","gastrodia":"east-asia","ginger":"south-asia","goji":"east-asia","golden-barrel":"north-america","goldenrod":"north-america","gooseberry":"europe","grains-of-paradise":"africa","grape":"mediterranean","greater-celandine":"europe","greater-galangal":"southeast-asia","green-beans":"north-america","ground-ivy":"europe","guava":"tropical-americas","haworthia":"africa","hawthorn":"europe","heartleaf-philodendron":"tropical-americas","hickory":"north-america","honeydew":"middle-east-central-asia","hops":"europe","horseradish":"europe","jojoba":"north-america","juniper":"europe","kale":"mediterranean","kava":"australia-pacific","kiwi":"east-asia","kokum":"south-asia","lambs-quarters":"europe","lavender":"mediterranean","leaf-cactus":"tropical-americas","leek":"mediterranean","lemon":"east-asia","lemon-balm":"mediterranean","lemongrass":"southeast-asia","lentils":"middle-east-central-asia","long-pepper":"south-asia","luffa":"south-asia","mallow":"europe","mango":"south-asia","marigold":"north-america","may-chang":"east-asia","miracle-fruit":"africa","monstera":"tropical-americas","mulberry":"east-asia","mullein":"europe","muscadine-grape":"north-america","nasturtium":"tropical-americas","nettle":"europe","oats":"middle-east-central-asia","okra":"africa","olive":"mediterranean","onion":"middle-east-central-asia","oregano":"mediterranean","orris-iris":"mediterranean","papaya":"tropical-americas","parsley":"mediterranean","parsnip":"europe","passionflower":"north-america","pawpaw":"north-america","peace-lily":"tropical-americas","peas":"middle-east-central-asia","pecan":"north-america","peppermint":"europe","peppers":"north-america","persimmon":"east-asia","birkin":"tropical-americas","pink-princess":"tropical-americas","ring-of-fire":"tropical-americas","gloriosum":"tropical-americas","micans":"tropical-americas","pineapple":"tropical-americas","pistachio":"middle-east-central-asia","plantain":"europe","pomegranate":"middle-east-central-asia","potato":"tropical-americas","pothos":"australia-pacific","prickly-pear":"north-america","pumpkin":"north-america","purple-dead-nettle":"europe","purslane":"mediterranean","quinine":"tropical-americas","quinoa":"tropical-americas","radish":"east-asia","raspberry":"europe","red-clover":"europe","rhubarb":"east-asia","rose":"europe","roselle":"africa","rosemary":"mediterranean","rutabaga":"europe","saffron":"mediterranean","sage":"mediterranean","saguaro":"north-america","sassafras":"north-america","schisandra":"east-asia","sea-buckthorn":"europe","self-heal":"europe","shea":"africa","shepherds-purse":"europe","sichuan-pepper":"east-asia","smoke-tree":"europe","snake-plant":"africa","sorrel":"europe","soursop":"tropical-americas","southern-live-oak":"north-america","spicebush":"north-america","spider-plant":"africa","spinach":"middle-east-central-asia","st-johns-wort":"europe","star-anise":"east-asia","strawberry":"north-america","sugar-apple":"tropical-americas","sugarcane":"australia-pacific","sunchoke":"north-america","sunflower":"north-america","sweet-almond-bush":"tropical-americas","sweet-olive":"east-asia","sweet-orange":"east-asia","sweet-potato":"tropical-americas","tamarind":"africa","taro":"southeast-asia","tea":"east-asia","thyme":"mediterranean","tomato":"north-america","torch-ginger":"southeast-asia","tree-philodendron":"tropical-americas","turmeric":"south-asia","turnip":"europe","valerian":"europe","vanilla":"north-america","vetiver":"south-asia","violet":"europe","vitex":"mediterranean","walnut":"middle-east-central-asia","watermelon":"africa","weeping-forsythia":"east-asia","wild-betel":"southeast-asia","winter-squash":"north-america","yarrow":"europe","zucchini":"north-america","zz-plant":"africa"};
+  document.querySelectorAll('[data-id]').forEach(function(el){
+    var r = REGION_BY_ID[el.getAttribute('data-id')];
+    if(r) el.setAttribute('data-region', r);
+  });
+  function regionTotal(slug){
+    var n = 0;
+    cards.forEach(function(c){ if(c.getAttribute('data-region')===slug) n++; });
+    return n;
+  }
+  document.querySelectorAll('[data-region-count]').forEach(function(el){
+    var n = regionTotal(el.getAttribute('data-region-count'));
+    el.textContent = n + (n===1 ? ' plant' : ' plants');
+  });
   document.querySelectorAll('.kind-chip').forEach(function(chip){
     chip.addEventListener('click', function(){
       var k = chip.getAttribute('data-kind');
@@ -42151,6 +42277,9 @@
     if(state.kind){
       var kinds = (' '+(el.getAttribute('data-kind')||'')+' ');
       if(kinds.indexOf(' '+state.kind+' ')===-1) return false;
+    }
+    if(state.region){
+      if((el.getAttribute('data-region')||'')!==state.region) return false;
     }
     if(state.season){
       var seasons = (' '+(el.getAttribute('data-seasons')||'')+' ');
@@ -42220,7 +42349,7 @@
 
   function activeFilterCount(){
     var n = 0;
-    ['cls','bsys','other','benefit','plant','season','lifespan','sun','space','water','soil','climate'].forEach(function(k){ if(state[k]) n++; });
+    ['cls','bsys','other','benefit','region','plant','season','lifespan','sun','space','water','soil','climate'].forEach(function(k){ if(state[k]) n++; });
     return n;
   }
   function updateCounts(visible){
@@ -42317,6 +42446,10 @@
     updateCounts(visible);
     document.body.classList.toggle('grow-open', !!(state.plant || state.season || state.lifespan || state.sun || state.space || state.water || state.soil || state.climate));
     syncFamiliesOpen();
+    // The plant list opens itself when a search, filter, or region is
+    // on, so results are never hidden behind the library home.
+    if(state.q || state.region || state.kind || activeFilterCount()>0) openList(false);
+    refreshRegionUI();
   }
 
   // Category rectangles in one row: a collapsed rectangle is highlighted
@@ -42560,12 +42693,13 @@
   });
 
   document.getElementById('clearFilters').addEventListener('click', function(){
-    state.benefit=''; state.bsys=''; state.other=''; state.season=''; state.cls=''; state.usedas=''; state.plant=''; state.lifespan=''; state.sun=''; state.space=''; state.water=''; state.soil=''; state.climate='';
+    state.benefit=''; state.bsys=''; state.other=''; state.season=''; state.cls=''; state.region=''; state.usedas=''; state.plant=''; state.lifespan=''; state.sun=''; state.space=''; state.water=''; state.soil=''; state.climate='';
     document.querySelectorAll('.benefit-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.bsys-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.other-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.season-chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-season')==='all' ? 'true':'false'); });
     document.querySelectorAll('.class-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('.region-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.usedas-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.kind-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); state.kind='';
     document.querySelectorAll('.plant-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
@@ -42579,13 +42713,14 @@
   });
 
   document.getElementById('clearAll').addEventListener('click', function(){
-    state={q:'',benefit:'',bsys:'',other:'',cls:'',usedas:'',season:'',plant:'',lifespan:'',sun:'',space:'',water:'',soil:'',climate:''};
+    state={q:'',benefit:'',bsys:'',other:'',cls:'',kind:'',region:'',usedas:'',season:'',plant:'',lifespan:'',sun:'',space:'',water:'',soil:'',climate:''};
     searchInput.value='';
     document.querySelectorAll('.benefit-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.bsys-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.other-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.season-chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-season')==='all' ? 'true':'false'); });
     document.querySelectorAll('.class-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('.region-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.usedas-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
     document.querySelectorAll('.kind-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); }); state.kind='';
     document.querySelectorAll('.plant-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
@@ -42710,6 +42845,7 @@
     indexSection.style.display = (v==='all') ? '' : 'none';
     familiesView.hidden = (v!=='families');
     if(stageNote) stageNote.textContent = VIEW_NOTES[v] || '';
+    refreshRegionUI();
     homeAddress();
     window.scrollTo(0,0);
     syncFamiliesOpen();
@@ -42891,6 +43027,90 @@
   if(ftHealthBtn) ftHealthBtn.addEventListener('click', function(){ setFilterSide('health'); });
   if(ftGrowBtn) ftGrowBtn.addEventListener('click', function(){ setFilterSide('growing'); });
   setFilterSide('health');
+
+  // The plant list opens and closes as one piece (2026-12-10). The
+  // library home shows first; the A-Z list, the families list, and
+  // their controls appear when the visitor opens them. Closing the
+  // list clears the search, filters, and region and returns to the
+  // library home.
+  function listIsOpen(){ return document.body.classList.contains('list-open'); }
+  function openList(scroll){
+    document.body.classList.add('list-open');
+    var disc = document.getElementById('homeDiscovery');
+    if(disc) disc.hidden = true;
+    var btn = document.getElementById('azToggleBtn');
+    if(btn){ btn.setAttribute('aria-expanded','true'); btn.textContent = 'Hide the plant list'; }
+    if(scroll){
+      var t = document.getElementById('browseAll');
+      if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
+    }
+  }
+  function closeList(){
+    state={q:'',benefit:'',bsys:'',other:'',cls:'',kind:'',region:'',usedas:'',season:'',plant:'',lifespan:'',sun:'',space:'',water:'',soil:'',climate:''};
+    searchInput.value='';
+    document.querySelectorAll('.benefit-chip, .bsys-chip, .other-chip, .class-chip, .region-chip, .usedas-chip, .kind-chip, .plant-chip, .lifespan-chip, .sun-chip, .space-chip, .water-chip, .soil-chip, .climate-chip').forEach(function(x){ x.setAttribute('aria-pressed','false'); });
+    document.querySelectorAll('.season-chip').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('data-season')==='all' ? 'true':'false'); });
+    document.body.classList.remove('list-open');
+    var disc2 = document.getElementById('homeDiscovery');
+    if(disc2) disc2.hidden = false;
+    var btn = document.getElementById('azToggleBtn');
+    if(btn){ btn.setAttribute('aria-expanded','false'); btn.textContent = 'All plants A to Z'; }
+    setView('all');
+    apply();
+    window.scrollTo(0,0);
+  }
+  function refreshRegionUI(){
+    var banner = document.getElementById('regionBanner');
+    if(banner){
+      if(state.region){
+        banner.hidden = false;
+        var nameEl = document.getElementById('regionBannerName');
+        var countEl = document.getElementById('regionBannerCount');
+        if(nameEl) nameEl.textContent = 'Plants from ' + (REGION_LABELS[state.region] || state.region);
+        if(countEl){ var n = regionTotal(state.region); countEl.textContent = '· ' + n + (n===1 ? ' plant' : ' plants'); }
+      } else {
+        banner.hidden = true;
+      }
+    }
+    if(state.region && stageNote){
+      stageNote.textContent = 'Plants that come from ' + (REGION_LABELS[state.region] || state.region) + '.';
+    }
+  }
+  function setRegion(slug){
+    state.region = slug || '';
+    document.querySelectorAll('.region-chip').forEach(function(x){
+      x.setAttribute('aria-pressed', x.getAttribute('data-region')===state.region ? 'true' : 'false');
+    });
+  }
+  var azToggleBtn = document.getElementById('azToggleBtn');
+  if(azToggleBtn) azToggleBtn.addEventListener('click', function(){
+    if(listIsOpen()) closeList();
+    else openList(true);
+  });
+  document.querySelectorAll('.region-card').forEach(function(card){
+    card.addEventListener('click', function(){
+      setRegion(card.getAttribute('data-region'));
+      setView('all');
+      apply();
+      openList(true);
+    });
+  });
+  document.querySelectorAll('.region-chip').forEach(function(chip){
+    chip.addEventListener('click', function(){
+      var slug = chip.getAttribute('data-region');
+      setRegion(state.region===slug ? '' : slug);
+      apply();
+    });
+  });
+  var regionClearBtn = document.getElementById('regionClearBtn');
+  if(regionClearBtn) regionClearBtn.addEventListener('click', function(){
+    setRegion('');
+    setView('all');
+    apply();
+  });
+  var regionHomeBtn = document.getElementById('regionHomeBtn');
+  if(regionHomeBtn) regionHomeBtn.addEventListener('click', closeList);
+  window.openPlantList = function(){ openList(true); };
 
   apply();
 
@@ -43086,7 +43306,7 @@
     if(!discovery) return;
     var searching = !!(searchInput && searchInput.value.trim());
     var filtering = !!(badge && !badge.hidden);
-    discovery.hidden = searching || filtering || familiesActive();
+    discovery.hidden = searching || filtering || familiesActive() || document.body.classList.contains('list-open');
   }
   if(searchInput) searchInput.addEventListener('input', syncHome);
   document.addEventListener('click', function(){ requestAnimationFrame(syncHome); });
@@ -43102,12 +43322,14 @@
   var allBtn = document.getElementById('browseAllBtn');
   if(allBtn) allBtn.addEventListener('click', function(){
     pressView('all');
+    if(window.openPlantList) window.openPlantList();
     var t = document.getElementById('browseAll');
     if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
   });
   document.querySelectorAll('.dw-head').forEach(function(h){
     h.addEventListener('click', function(){
       pressView('all');
+      if(window.openPlantList) window.openPlantList();
       var chip = document.querySelector('.class-chip[data-class="' + h.getAttribute('data-door-class') + '"]');
       if(chip && chip.getAttribute('aria-pressed') !== 'true') chip.click();
       var t = document.getElementById('browseAll');
@@ -43117,6 +43339,7 @@
   var famBtn = document.getElementById('browseFamiliesBtn');
   if(famBtn) famBtn.addEventListener('click', function(){
     pressView('families');
+    if(window.openPlantList) window.openPlantList();
     var t = document.getElementById('familiesView');
     if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
   });
